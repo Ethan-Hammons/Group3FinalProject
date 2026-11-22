@@ -1,51 +1,49 @@
 # STAT/DSAI 5655 Progress Report — Group 3
-**Project:** Predicting ICU In-Hospital Mortality with Leakage-Free Regularized Linear and Kernel Models
+**Project:** Predicting ICU Organ Failure (`SOFA`) and In-Hospital Mortality
 
 ## 1. Objective
 
-This project aims to predict in-hospital mortality (`In-hospital_death`) for intensive care unit (ICU) patients from the first 48 hours of clinical records ($N = 3,600$ patients; 119 demographic, vital-sign, laboratory, and severity-score features after dropping `recordid`). Accurate early mortality stratification helps clinicians allocate ICU resources and prioritize high-risk patients. Because only 503 of 3,600 admissions (13.97%) end in death, our goal is to compare regularized Logistic Regression, Support Vector Machines (SVMs), and nonlinear tree ensembles while strictly following Lones (2021) to prevent data leakage, selection bias, and misleading evaluation metrics.
+This project predicts ICU organ-failure severity and patient survival from the first 48 hours of raw clinical vitals, laboratory results, and demographics ($N = 3,600$ patients). Using 117 raw predictors (excluding `recordid` and pre-computed summary scores `SOFA` and `SAPS-I`), we pursue two goals: (1) predicting continuous **`SOFA`** score (0–22) with regularized linear regression, and (2) classifying **`In-hospital_death`** (503 deaths, 13.97%) using Support Vector Machines (SVMs) and a third nonlinear model family. Throughout, we follow best practices from the ML pitfalls guide to prevent data leakage, target bias, and misleading metrics.
 
 ## 2. Progress
 
 ### Data Partitioning and Preprocessing (`preprocess.py`)
-After confirming unique `recordid` values across all 3,600 patients and removing `recordid`, we immediately performed an **80/20 stratified split** (`random_state=42`) into a development set ($n = 2,880$; 402 deaths, 13.96%) and an independent holdout test set ($n = 720$; 101 deaths, 14.03%). Following Lones (2021, §2.2, §3.1, §4.4), the 20% test set remains strictly sealed until final model evaluation.
+After confirming unique `recordid` values and dropping the ID column, we created one **unified stratified 80/20 patient split** (`random_state=42`) so the same 20% holdout patients stay sealed across both tasks. Because `SOFA` and `SAPS-I` are summary scores computed from the underlying vitals and labs, we exclude both from all input predictors.
 
-All preprocessing runs inside a scikit-learn `Pipeline` (`ClinicalFeaturePreprocessor`) fitted strictly on training folds:
-1. **Sanitization (§2.1):** Replaces PhysioNet `-1` missing-score sentinels in `SAPS-I` (144 train rows) and `SOFA` (105 rows) and impossible `Height` errors (`<100` or `>250` cm, including `11,220` cm; 3 rows) with `NaN`.
-2. **Feature missingness filtering:** Drops 26 sparse features exceeding 50% missingness (e.g., `TroponinI` 95%, `Cholesterol` 92%, `TroponinT` 78%, `RespRate` 72%), keeping 93 clinical predictors (88 continuous, 5 binary) plus 16 deduplicated missingness indicators (`missing_frac` + 15 group flags; 109 total features).
-3. **Outlier, skew, and scale handling:** Continuous predictors receive median imputation, `[1%, 99%]` quantile Winsorization (limiting leverage without deleting critically ill patients), pre-standardization, and selective Yeo-Johnson transformation (`|skew| > 0.75`); binary/indicator columns receive mode imputation and standardization. Features with `|skew| > 1.0` drop from **35 to 0** (max `|skew|` falls from `38.31` to `0.96`; **Figure 2A**), with every output centered at $\mu = 0, \sigma = 1$.
+For **`SOFA` regression**, we exclude the 105 development patients (`3.65%`) with missing `SOFA` (`-1`) rather than imputing the target (`n = 2,775` dev, `n = 689` sealed test). For **`In-hospital_death` classification**, all `n = 2,880` dev (`n = 720` sealed test) patients are kept.
 
-### Baseline Model: Regularized Logistic Regression (`classify.py`)
-We compared four class-balanced (`class_weight="balanced"`) Logistic Regression variants—**Unregularized**, **L2 (Ridge)**, **L1 (Lasso)**, and **ElasticNet**—via **10-fold outer / 5-fold inner Stratified Nested Cross-Validation** on the development set (Lones §3.4–3.5, §4.3). Because raw accuracy misleads under 86%/14% imbalance (a majority-class baseline scores 86.0% accuracy with 0.00 MCC; §4.5), we report imbalance-aware metrics (**Table 1**, **Figure 1**):
+Both tasks share one scikit-learn `Pipeline` and `ColumnTransformer`, fitted strictly inside training folds:
+- **Cleaning & filtering:** Replaces impossible `Height` entries (`<100` or `>250` cm, including `11,220` cm) with `NaN` and drops 26 sparse features missing in >50% of training rows (leaving 86 continuous and 5 binary features).
+- **Imputation & missingness flags:** Continuous features are median-imputed and binary features mode-imputed. Because missing ICU labs often reflect lower acuity, we add scikit-learn's built-in `MissingIndicator` (`0/1`) flags so models account for missingness explicitly (178 total features).
+- **Outliers, skew, and scaling:** Continuous features are Winsorized at `[1%, 99%]` training quantiles, standardized, and Yeo-Johnson transformed (`PowerTransformer`), reducing features with `|skew| > 1.0` from **35 to 0** (**Figure 2A**). Binary and missingness flags stay **unscaled (`0/1`)**.
 
-| Model | ROC-AUC | PR-AUC | MCC | Bal. Acc | F1 | Acc\* | Active Feats |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Unregularized | 0.833±0.033 | 0.478±0.061 | 0.386±0.050 | 0.752±0.035 | 0.470±0.036 | 0.773 | 108.7/109 |
-| L2 (Ridge) | 0.842±0.036 | 0.497±0.064 | 0.394±0.048 | 0.762±0.033 | 0.474±0.035 | 0.767 | 108.7/109 |
-| **L1 (Lasso)** | **0.845±0.029** | **0.505±0.058** | 0.403±0.034 | 0.767±0.023 | 0.481±0.025 | 0.770 | **48.2/109** |
-| **ElasticNet** | 0.844±0.031 | 0.501±0.062 | **0.406±0.031** | **0.769±0.021** | **0.483±0.023** | 0.771 | 55.7/109 |
+### Baseline Model: Regularized Linear Regression for `SOFA` (`regression.py`)
+We compared **OLS**, **L2 (Ridge)**, **L1 (Lasso)**, and **ElasticNet** using 10-fold outer / 5-fold inner nested CV (stratified on `SOFA` quintiles; **Table 1**, **Figure 1**):
 
-*\*Included only to contrast with imbalance-aware metrics (86.0% majority baseline).*
+| Model | RMSE (SOFA pts) | MAE (SOFA pts) | $R^2$ | Active Feats |
+| :--- | :---: | :---: | :---: | :---: |
+| OLS (Unreg.) | 2.004±0.047 | 1.563±0.053 | 0.754±0.018 | 178.0/178 |
+| L2 (Ridge) | 1.999±0.043 | 1.555±0.050 | 0.756±0.018 | 178.0/178 |
+| **L1 (Lasso)** | **1.992±0.043** | **1.553±0.050** | **0.757±0.017** | **94.7/178** |
+| ElasticNet | 1.995±0.044 | 1.554±0.050 | 0.757±0.018 | 114.5/178 |
 
-All regularized variants beat Unregularized across every imbalance-aware metric, showing large paired effect sizes on ROC-AUC (L1 vs. Unregularized: $+0.0115$, Cohen's $d = +1.03$, Wilcoxon $p = 0.014$; ElasticNet: $+0.0101$, $d = +0.98$, $p = 0.020$). After Bonferroni correction across 6 pairwise tests ($p_{\text{bonf}} = 0.082, 0.117$) and between L1, L2, and ElasticNet ($|d| \le 0.27, p \ge 0.275$), differences are not statistically significant at $\alpha = 0.05$ (§5.2–5.3, §6.4). However, **L1 (Lasso)** matches L2 while removing >55% of features (`48.2/109`), improving interpretability. Inspecting L1 standardized coefficients (**Figure 2B**, §6.5) confirms clinical plausibility: higher `BUN_last` (OR 1.43), `Lactate_last` (OR 1.26), `Age` (OR 1.19), and `SAPS-I` (OR 1.18) raise risk, whereas higher `GCS_last` (OR 0.44), `CSRU` admission (OR 0.64), and `Weight` (OR 0.80) are protective.
+**L1 (Lasso)** achieved the lowest RMSE (`1.992` SOFA points, $R^2 = 0.757$) while dropping nearly half the predictors (`94.7/178`). Although the RMSE gain over OLS is modest after Bonferroni correction (Wilcoxon raw $p = 0.049$, adjusted $p = 0.293$), Lasso yields a much cleaner sparse model. An ablation showed that `MissingIndicator` flags markedly boosted performance (Ridge $R^2$: `0.755` with flags vs. `0.713` without; RMSE `2.003` vs. `2.168`). Lasso's top weights (**Figure 2B**) are clinically sensible: longer `MechVentDuration`, higher `Creatinine`, `Glucose_highest`, and `FiO2_last` raise predicted `SOFA`, while higher `GCS_lowest` and missing monitoring flags (`missing_GCS_first`, `missing_FiO2_first`, `missing_MAP_first`) lower it.
 
-### SVM Classifier Groundwork
-Linear and RBF-kernel SVM pipelines (`SVC`, `class_weight="balanced"`, log-spaced `C`/`gamma` grids, `decision_function` scoring) are implemented atop `ClinicalFeaturePreprocessor`, whose scaled, Winsorized outputs satisfy SVM geometry requirements. Single-fold development smoke tests verified execution cleanly (Linear: 1,072 support vectors; RBF: 1,335), while formal evaluation awaits full nested CV (§4.3).
+### SVM Classification Groundwork (`svm_classification.py`)
+Linear and RBF SVM pipelines (`SVC` with balanced class weights and `C`/`gamma` grids) are implemented on the same 117 raw clinical features. A 5-fold CV check confirmed removing `SOFA` and `SAPS-I` preserves classification performance (RBF ROC-AUC `0.835` with vs. `0.835` without) while preventing summary scores from dominating. Single-fold development smoke tests verified both pipelines run cleanly (Linear: 1,110 support vectors; RBF: 1,359).
 
-![Figure 1: Logistic Regression Regularization Comparison and Regularization Path](figures/fig1_regularization_comparison.png)
+![Figure 1: SOFA Linear Regression Regularization Comparison and Lasso Path](figures/fig1_regularization_comparison.png)
 
-![Figure 2: Preprocessing Skewness Diagnostics and Learned Clinical Predictors](figures/fig2_preprocessing_and_coefficients.png)
+![Figure 2: Preprocessing Skewness Diagnostics and Top Clinical Predictors of SOFA](figures/fig2_preprocessing_and_coefficients.png)
 
 ## 3. Challenges and Next Steps
 
-### Unexpected Challenges and Pivots
-1. **Hidden sentinels and artifacts:** Uncovering `-1` codes in `SAPS-I`/`SOFA` and `Height = 11,220` cm avoided severe scaling distortion.
-2. **Yeo-Johnson numerical collapse:** Raw Yeo-Johnson on narrowly distributed non-zero features (`Temp_highest`) yielded extreme $\lambda$ values and zero variance; pre-standardizing before selectively transforming skewed features (`|skew| > 0.75`) resolved this.
-3. **Informative missingness (pivot from row deletion):** We initially planned to drop sparse patients. Training-set analysis revealed missingness reflects *lower* clinical acuity (MNAR): patients missing ventilation/urine fields (37.0%) had 10.0% mortality vs. 16.3% when recorded, and rows >50% missing (2.2%) had 6.35% mortality. Nested-CV ablation showed L2 *without* sparse training-row deletion slightly outperformed row-filtered L2 (`0.8441` vs. `0.8422` ROC-AUC; `0.5017` vs. `0.4965` PR-AUC). We therefore pivoted away from aggressive row filtering—preserving all evaluation samples to prevent selection bias (§4.1) and encoding missingness via indicator flags.
+### Challenges and Pivots
+- **Missing `SOFA` targets:** Patients missing `SOFA` (`-1`, 3.65%) had lower mortality (`5.7%` vs. `14.3%`). Imputing the mean would bias the regression upward, so we excluded missing-target rows and note this scope boundary.
+- **Composite scores & artifacts:** Excluding `SOFA` and `SAPS-I` avoided multicollinearity with raw labs. Catching the `11,220` cm height outlier and pre-standardizing before Yeo-Johnson also prevented scaling distortion and variance collapse.
+- **Informative missingness:** Keeping all labeled patients and adding `MissingIndicator` flags avoided selection bias while improving `SOFA` $R^2$ by over 4 percentage points.
 
 ### Next Steps for the Final Report
-1. **SVM Nested CV & Calibration:** Run `classify.py --run-svm` for 10-fold nested CV tuning of Linear and RBF SVMs, add probability calibration (`CalibratedClassifierCV`), and optimize classification thresholds inside inner CV for MCC/F1.
-2. **Additional Models & Ensembles:** Evaluate Random Forest and Gradient Boosted Trees ($\ge 3$ model families) and test voting/stacking ensembles (§3.2, §5.5).
-3. **Final Test Evaluation:** Compare all families via Bonferroni-corrected Wilcoxon tests, then evaluate the single final selected model **once** on the sealed 20% holdout set ($n = 720$; §4.4).
-
-**Reference:** Lones, M. A. (2021). *How to avoid machine learning pitfalls: A guide for academic researchers*. arXiv:2108.02497v1.
+1. **Full SVM Nested CV:** Run 10-fold nested stratified CV (`svm_classification.py --run-cv`) using imbalance-aware metrics (ROC-AUC, PR-AUC, MCC, Balanced Accuracy, F1), plus probability calibration and threshold tuning inside CV.
+2. **Third Model Family (Tree Ensemble vs. Deep Learning):** We are deciding between a **tree ensemble** (Random Forest or Gradient Boosted Trees) and a **deep learning** model (a compact, regularized MLP). Tree ensembles typically excel on moderate-sized tabular clinical data (`n = 2,880`), while a regularized neural network with early stopping offers a useful nonlinear contrast; we will compare both on CV splits before finalizing.
+3. **Final Evaluation:** Compare tuned models fairly with statistical tests across CV folds, then evaluate each task's single final selected model once on the sealed 20% holdout test set.

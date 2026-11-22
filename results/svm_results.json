@@ -1,0 +1,51 @@
+{
+  "target": "In-hospital_death",
+  "excluded_severity_scores": [
+    "SOFA",
+    "SAPS-I"
+  ],
+  "smoke_test": {
+    "SVM (Linear)": {
+      "status": "verified",
+      "n_support_vectors": 1110,
+      "param_grid": {
+        "clf__C": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      "smoke_roc_auc": 0.8737249033545329,
+      "smoke_pr_auc": 0.5433981746634136,
+      "smoke_mcc": 0.4190634461360998,
+      "smoke_bal_acc": 0.7810325476992144,
+      "smoke_f1": 0.49056603773584906
+    },
+    "SVM (RBF)": {
+      "status": "verified",
+      "n_support_vectors": 1359,
+      "param_grid": {
+        "clf__C": [
+          0.1,
+          1.0,
+          10.0,
+          100.0
+        ],
+        "clf__gamma": [
+          "scale",
+          0.001,
+          0.01,
+          0.1
+        ]
+      },
+      "smoke_roc_auc": 0.8640977678014714,
+      "smoke_pr_auc": 0.5248075425914753,
+      "smoke_mcc": 0.42290644364362057,
+      "smoke_bal_acc": 0.7492704826038159,
+      "smoke_f1": 0.5098039215686274
+    }
+  },
+  "nested_cv": null
+}

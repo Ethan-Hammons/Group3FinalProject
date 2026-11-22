@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="860" viewBox="0 0 860 860">
 <rect width="860" height="860" fill="#ffffff"/>
-<text x="430.0" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="700" fill="#0f172a">Preprocessing Diagnostics &amp; Clinical Model Inspection (Training Set Only)</text>
-<text x="430.0" y="54" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#475569">Following Lones (2021) &#167;2.1 &amp; &#167;6.5: 35 &#8594; 0 features with |skew| &gt; 1.0 | L1 (Lasso) (C = 0.0316, 38/109 active features)</text>
+<text x="430.0" y="34" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18.5" font-weight="700" fill="#0f172a">Preprocessing Diagnostics &amp; Top Clinical Predictors of SOFA Score</text>
+<text x="430.0" y="54" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#475569">Skewness correction: 35 &#8594; 0 features with |skew| &gt; 1.0 | L1 (Lasso) (&#945; = 0.00611, 90/178 active features)</text>
 <text x="42" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1e293b">A. Skewness Correction on Top Skewed Continuous Features (|Skewness| Before vs. After)</text>
 <line x1="162.0" y1="108" x2="162.0" y2="358" stroke="#e2e8f0" stroke-width="1"/>
 <text x="162.0" y="377" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#475569">0</text>
@@ -17,95 +17,97 @@
 <text x="232.6" y="102" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#059669">|skew| = 1.0</text>
 <line x1="162" y1="108" x2="162" y2="358" stroke="#334155" stroke-width="1.3"/>
 <line x1="162" y1="358" x2="797" y2="358" stroke="#334155" stroke-width="1.3"/>
-<text x="479.5" y="398" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">Absolute Skewness (|skew|; Height raw bar capped at 9.0, true raw |skew| = 38.3)</text>
+<text x="479.5" y="398" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">Absolute Skewness (|skew|; Height raw bar capped at 9.0, true raw |skew| = 37.7)</text>
 <text x="152" y="127.6" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Height</text>
 <rect x="162" y="113.1" width="635.0" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
-<text x="789.0" y="121.1" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">38.31 (11,220 cm artifact)</text>
-<rect x="162" y="124.6" width="25.4" height="9.5" rx="2" fill="#0d9488" fill-opacity="0.9"/>
-<text x="193.4" y="132.6" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0f766e">0.36</text>
+<text x="789.0" y="121.1" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#ffffff">37.71 (11,220 cm artifact)</text>
+<rect x="162" y="124.6" width="3.9" height="9.5" rx="2" fill="#0d9488" fill-opacity="0.9"/>
+<text x="171.9" y="132.6" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0f766e">0.06</text>
 <text x="152" y="158.9" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">WBC_first</text>
-<rect x="162" y="144.4" width="569.4" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
-<text x="737.4" y="152.4" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">8.07</text>
+<rect x="162" y="144.4" width="568.5" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
+<text x="736.5" y="152.4" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">8.06</text>
 <rect x="162" y="155.9" width="2.5" height="9.5" rx="2" fill="#0d9488" fill-opacity="0.9"/>
 <text x="170.5" y="163.9" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0f766e">0.01</text>
 <text x="152" y="190.1" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Lactate_last</text>
-<rect x="162" y="175.6" width="349.4" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
-<text x="517.4" y="183.6" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">4.95</text>
-<rect x="162" y="187.1" width="17.2" height="9.5" rx="2" fill="#0d9488" fill-opacity="0.9"/>
-<text x="185.2" y="195.1" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0f766e">0.24</text>
+<rect x="162" y="175.6" width="349.8" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
+<text x="517.8" y="183.6" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">4.96</text>
+<rect x="162" y="187.1" width="17.3" height="9.5" rx="2" fill="#0d9488" fill-opacity="0.9"/>
+<text x="185.3" y="195.1" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0f766e">0.24</text>
 <text x="152" y="221.4" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Glucose_first</text>
-<rect x="162" y="206.9" width="323.9" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
-<text x="491.9" y="214.9" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">4.59</text>
+<rect x="162" y="206.9" width="324.8" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
+<text x="492.8" y="214.9" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">4.60</text>
 <rect x="162" y="218.4" width="2.5" height="9.5" rx="2" fill="#0d9488" fill-opacity="0.9"/>
 <text x="170.5" y="226.4" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0f766e">0.00</text>
-<text x="152" y="252.6" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Glucose_highest</text>
-<rect x="162" y="238.1" width="298.6" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
-<text x="466.6" y="246.1" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">4.23</text>
-<rect x="162" y="249.6" width="3.1" height="9.5" rx="2" fill="#0d9488" fill-opacity="0.9"/>
-<text x="171.1" y="257.6" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0f766e">0.04</text>
-<text x="152" y="283.9" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">WBC_last</text>
-<rect x="162" y="269.4" width="291.7" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
-<text x="459.7" y="277.4" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">4.13</text>
-<rect x="162" y="280.9" width="2.5" height="9.5" rx="2" fill="#0d9488" fill-opacity="0.9"/>
-<text x="170.5" y="288.9" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0f766e">0.00</text>
+<text x="152" y="252.6" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">WBC_last</text>
+<rect x="162" y="238.1" width="301.2" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
+<text x="469.2" y="246.1" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">4.27</text>
+<rect x="162" y="249.6" width="2.5" height="9.5" rx="2" fill="#0d9488" fill-opacity="0.9"/>
+<text x="170.5" y="257.6" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0f766e">0.01</text>
+<text x="152" y="283.9" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Glucose_highest</text>
+<rect x="162" y="269.4" width="299.1" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
+<text x="467.1" y="277.4" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">4.24</text>
+<rect x="162" y="280.9" width="3.3" height="9.5" rx="2" fill="#0d9488" fill-opacity="0.9"/>
+<text x="171.3" y="288.9" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0f766e">0.05</text>
 <text x="152" y="315.1" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Creatinine_first</text>
-<rect x="162" y="300.6" width="277.1" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
-<text x="445.1" y="308.6" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">3.93</text>
+<rect x="162" y="300.6" width="275.6" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
+<text x="443.6" y="308.6" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">3.91</text>
 <rect x="162" y="312.1" width="20.4" height="9.5" rx="2" fill="#0d9488" fill-opacity="0.9"/>
 <text x="188.4" y="320.1" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0f766e">0.29</text>
 <text x="152" y="346.4" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Creatinine_last</text>
-<rect x="162" y="331.9" width="248.7" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
-<text x="416.7" y="339.9" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">3.52</text>
-<rect x="162" y="343.4" width="18.6" height="9.5" rx="2" fill="#0d9488" fill-opacity="0.9"/>
-<text x="186.6" y="351.4" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0f766e">0.26</text>
+<rect x="162" y="331.9" width="247.2" height="9.5" rx="2" fill="#ef4444" fill-opacity="0.78"/>
+<text x="415.2" y="339.9" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#b91c1c">3.50</text>
+<rect x="162" y="343.4" width="18.9" height="9.5" rx="2" fill="#0d9488" fill-opacity="0.9"/>
+<text x="186.9" y="351.4" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0f766e">0.27</text>
 <rect x="587" y="296" width="202" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1"/><rect x="599" y="308" width="13" height="10" rx="2" fill="#ef4444" fill-opacity="0.78"/><text x="619" y="317" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#1e293b">Raw training data</text><rect x="599" y="328" width="13" height="10" rx="2" fill="#0d9488" fill-opacity="0.9"/><text x="619" y="337" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#1e293b">After preprocessing</text>
-<text x="42" y="446" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1e293b">B. Top Standardized Clinical Predictors in L1 (Lasso) (+1 SD Log-Odds &amp; Odds Ratio)</text>
-<line x1="237.6" y1="466" x2="237.6" y2="792" stroke="#e2e8f0" stroke-width="1"/>
-<text x="237.6" y="812" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#475569">-1.0</text>
-<line x1="388.8" y1="466" x2="388.8" y2="792" stroke="#e2e8f0" stroke-width="1"/>
-<text x="388.8" y="812" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#475569">-0.5</text>
-<line x1="540.0" y1="466" x2="540.0" y2="792" stroke="#334155" stroke-width="1.5"/>
-<text x="540.0" y="812" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#475569">+0.0</text>
-<line x1="691.2" y1="466" x2="691.2" y2="792" stroke="#e2e8f0" stroke-width="1"/>
-<text x="691.2" y="812" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#475569">+0.5</text>
-<line x1="162" y1="792" x2="797" y2="792" stroke="#334155" stroke-width="1.3"/>
-<text x="479.5" y="836" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">Standardized Log-Odds Coefficient (&#8592; Protective / Lower Mortality | Higher Mortality Risk &#8594;)</text>
-<text x="150" y="483.6" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">BUN_last</text>
-<rect x="540.0" y="471.1" width="108.9" height="17" rx="2.5" fill="#dc2626" fill-opacity="0.86"/>
-<text x="654.8" y="483.6" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b">+0.36 (OR 1.43)</text>
-<text x="150" y="510.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Lactate_last</text>
-<rect x="540.0" y="498.2" width="69.8" height="17" rx="2.5" fill="#dc2626" fill-opacity="0.86"/>
-<text x="615.8" y="510.8" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b">+0.23 (OR 1.26)</text>
-<text x="150" y="537.9" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Age</text>
-<rect x="540.0" y="525.4" width="51.7" height="17" rx="2.5" fill="#dc2626" fill-opacity="0.86"/>
-<text x="597.6" y="537.9" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b">+0.17 (OR 1.19)</text>
-<text x="150" y="565.1" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">SAPS-I</text>
-<rect x="540.0" y="552.6" width="50.6" height="17" rx="2.5" fill="#dc2626" fill-opacity="0.86"/>
-<text x="596.6" y="565.1" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b">+0.17 (OR 1.18)</text>
-<text x="150" y="592.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Glucose_last</text>
-<rect x="540.0" y="579.8" width="48.5" height="17" rx="2.5" fill="#dc2626" fill-opacity="0.86"/>
-<text x="594.4" y="592.2" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b">+0.16 (OR 1.17)</text>
-<text x="150" y="619.4" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">HR_last</text>
-<rect x="540.0" y="606.9" width="35.1" height="17" rx="2.5" fill="#dc2626" fill-opacity="0.86"/>
-<text x="581.1" y="619.4" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b">+0.12 (OR 1.12)</text>
-<text x="150" y="646.6" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Temp_last</text>
-<rect x="511.7" y="634.1" width="28.3" height="17" rx="2.5" fill="#2563eb" fill-opacity="0.86"/>
-<text x="505.7" y="646.6" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e40af">-0.09 (OR 0.91)</text>
-<text x="150" y="673.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Na_first</text>
-<rect x="510.4" y="661.3" width="29.6" height="17" rx="2.5" fill="#2563eb" fill-opacity="0.86"/>
-<text x="504.4" y="673.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e40af">-0.10 (OR 0.91)</text>
-<text x="150" y="700.9" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Temp_median</text>
-<rect x="479.6" y="688.4" width="60.4" height="17" rx="2.5" fill="#2563eb" fill-opacity="0.86"/>
-<text x="473.6" y="700.9" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e40af">-0.20 (OR 0.82)</text>
-<text x="150" y="728.1" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Weight</text>
-<rect x="474.2" y="715.6" width="65.8" height="17" rx="2.5" fill="#2563eb" fill-opacity="0.86"/>
-<text x="468.2" y="728.1" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e40af">-0.22 (OR 0.80)</text>
-<text x="150" y="755.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">CSRU</text>
-<rect x="405.2" y="742.8" width="134.7" height="17" rx="2.5" fill="#2563eb" fill-opacity="0.86"/>
-<text x="399.2" y="755.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e40af">-0.45 (OR 0.64)</text>
-<text x="150" y="782.4" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">GCS_last</text>
-<rect x="291.9" y="769.9" width="248.0" height="17" rx="2.5" fill="#2563eb" fill-opacity="0.86"/>
-<text x="285.9" y="782.4" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e40af">-0.82 (OR 0.44)</text>
-<line x1="162" y1="629.0" x2="797" y2="629.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
-<rect x="176" y="476" width="175" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe"/><text x="263" y="492" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">Protective (OR &lt; 1.0)</text><rect x="601" y="758" width="184" height="24" rx="4" fill="#fef2f2" stroke="#fecaca"/><text x="693" y="774" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">Mortality Risk (OR &gt; 1.0)</text>
+<text x="42" y="446" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1e293b">B. Top Clinical Predictors of SOFA Score in L1 (Lasso) (SOFA Points per +1 SD / Binary Step)</text>
+<line x1="277.4" y1="466" x2="277.4" y2="792" stroke="#e2e8f0" stroke-width="1"/>
+<text x="277.4" y="812" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#475569">-3.0</text>
+<line x1="392.8" y1="466" x2="392.8" y2="792" stroke="#e2e8f0" stroke-width="1"/>
+<text x="392.8" y="812" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#475569">-2.0</text>
+<line x1="508.3" y1="466" x2="508.3" y2="792" stroke="#e2e8f0" stroke-width="1"/>
+<text x="508.3" y="812" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#475569">-1.0</text>
+<line x1="623.8" y1="466" x2="623.8" y2="792" stroke="#334155" stroke-width="1.5"/>
+<text x="623.8" y="812" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#475569">+0.0</text>
+<line x1="739.3" y1="466" x2="739.3" y2="792" stroke="#e2e8f0" stroke-width="1"/>
+<text x="739.3" y="812" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#475569">+1.0</text>
+<line x1="185" y1="792" x2="797" y2="792" stroke="#334155" stroke-width="1.3"/>
+<text x="491.0" y="836" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">Regression Coefficient in SOFA Points (&#8592; Lower Organ Failure | Higher Organ Failure &#8594;)</text>
+<text x="173" y="483.6" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">MechVentDuration</text>
+<rect x="623.8" y="471.1" width="68.8" height="17" rx="2.5" fill="#dc2626" fill-opacity="0.86"/>
+<text x="698.5" y="483.6" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b">+0.60 pts</text>
+<text x="173" y="510.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Creatinine_first</text>
+<rect x="623.8" y="498.2" width="57.9" height="17" rx="2.5" fill="#dc2626" fill-opacity="0.86"/>
+<text x="687.7" y="510.8" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b">+0.50 pts</text>
+<text x="173" y="537.9" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Creatinine_last</text>
+<rect x="623.8" y="525.4" width="45.7" height="17" rx="2.5" fill="#dc2626" fill-opacity="0.86"/>
+<text x="675.5" y="537.9" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b">+0.40 pts</text>
+<text x="173" y="565.1" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">Glucose_highest</text>
+<rect x="623.8" y="552.6" width="39.0" height="17" rx="2.5" fill="#dc2626" fill-opacity="0.86"/>
+<text x="668.7" y="565.1" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b">+0.34 pts</text>
+<text x="173" y="592.2" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">UrineOutputSum</text>
+<rect x="623.8" y="579.8" width="34.9" height="17" rx="2.5" fill="#dc2626" fill-opacity="0.86"/>
+<text x="664.7" y="592.2" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b">+0.30 pts</text>
+<text x="173" y="619.4" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">FiO2_last</text>
+<rect x="623.8" y="606.9" width="28.7" height="17" rx="2.5" fill="#dc2626" fill-opacity="0.86"/>
+<text x="658.5" y="619.4" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991b1b">+0.25 pts</text>
+<text x="173" y="646.6" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">missing_MechVentStartTime</text>
+<rect x="549.6" y="634.1" width="74.2" height="17" rx="2.5" fill="#2563eb" fill-opacity="0.86"/>
+<text x="543.6" y="646.6" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e40af">-0.64 pts</text>
+<text x="173" y="673.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">missing_MAP_first</text>
+<rect x="519.0" y="661.3" width="104.8" height="17" rx="2.5" fill="#2563eb" fill-opacity="0.86"/>
+<text x="513.0" y="673.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e40af">-0.91 pts</text>
+<text x="173" y="700.9" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">missing_FiO2_first</text>
+<rect x="512.9" y="688.4" width="110.9" height="17" rx="2.5" fill="#2563eb" fill-opacity="0.86"/>
+<text x="506.9" y="700.9" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e40af">-0.96 pts</text>
+<text x="173" y="728.1" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">GCS_lowest</text>
+<rect x="508.1" y="715.6" width="115.7" height="17" rx="2.5" fill="#2563eb" fill-opacity="0.86"/>
+<text x="502.1" y="728.1" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e40af">-1.00 pts</text>
+<text x="173" y="755.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">MechVentLast8Hour</text>
+<rect x="425.5" y="742.8" width="198.3" height="17" rx="2.5" fill="#2563eb" fill-opacity="0.86"/>
+<text x="419.5" y="755.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e40af">-1.72 pts</text>
+<text x="173" y="782.4" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1e293b">missing_GCS_first</text>
+<rect x="292.4" y="769.9" width="331.4" height="17" rx="2.5" fill="#2563eb" fill-opacity="0.86"/>
+<text x="286.4" y="782.4" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1e40af">-2.87 pts</text>
+<line x1="185" y1="629.0" x2="797" y2="629.0" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="199" y="476" width="160" height="24" rx="4" fill="#eff6ff" stroke="#bfdbfe"/><text x="279" y="492" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">Lower SOFA Score</text><rect x="635.8" y="758" width="146" height="24" rx="4" fill="#fef2f2" stroke="#fecaca"/><text x="708.8" y="774" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">Higher SOFA Score</text>
 </svg>
