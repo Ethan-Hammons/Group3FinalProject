@@ -1,0 +1,106 @@
+{
+  "split_integrity": {
+    "status": "PASS",
+    "n_total": 3600,
+    "clf_n_dev": 2880,
+    "clf_n_test": 720,
+    "reg_n_dev": 2775,
+    "reg_n_test": 689,
+    "dev_test_overlap": 0,
+    "severity_scores_excluded": true
+  },
+  "preprocessor_isolation": {
+    "status": "PASS",
+    "cv_folds_checked": 10,
+    "feature_dim_min": 178,
+    "feature_dim_max": 178,
+    "unseen_corruption_finite": true,
+    "fitted_params_immutable": true
+  },
+  "static_golden_rule_audit": {
+    "regression.py": {
+      "status": "PASS",
+      "test_var_calls": [
+        {
+          "line": 344,
+          "call": "len",
+          "args": [
+            "X_test"
+          ]
+        },
+        {
+          "line": 376,
+          "call": "len",
+          "args": [
+            "X_test"
+          ]
+        }
+      ],
+      "violations": []
+    },
+    "svm_classification.py": {
+      "status": "PASS",
+      "test_var_calls": [
+        {
+          "line": 447,
+          "call": "len",
+          "args": [
+            "X_test"
+          ]
+        },
+        {
+          "line": 482,
+          "call": "len",
+          "args": [
+            "X_test"
+          ]
+        }
+      ],
+      "violations": []
+    },
+    "gbdt_classification.py": {
+      "status": "PASS",
+      "test_var_calls": [
+        {
+          "line": 505,
+          "call": "len",
+          "args": [
+            "X_test"
+          ]
+        },
+        {
+          "line": 533,
+          "call": "len",
+          "args": [
+            "X_test"
+          ]
+        }
+      ],
+      "violations": []
+    },
+    "compare_and_ablate.py": {
+      "status": "PASS",
+      "test_var_calls": [],
+      "violations": []
+    },
+    "generate_figures.py": {
+      "status": "PASS",
+      "test_var_calls": [],
+      "violations": []
+    }
+  },
+  "label_permutation_control": {
+    "status": "PASS",
+    "classification": {
+      "SVM (RBF)": {
+        "permuted_roc_auc": 0.4894405241935484,
+        "permuted_mcc": -0.02402318818938379
+      },
+      "GBDT": {
+        "permuted_roc_auc": 0.4429687500000001,
+        "permuted_mcc": -0.06584641833226505
+      }
+    },
+    "regression_ridge_permuted_r2": -0.015540492977804687
+  }
+}

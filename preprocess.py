@@ -32,6 +32,32 @@ SOFA_COL = "SOFA"
 SEVERITY_SCORE_COLS = ("SOFA", "SAPS-I")
 BINARY_COLS = ("Gender", "CCU", "CSRU", "SICU", "MechVentLast8Hour")
 
+# Features directly entering the six mathematical SOFA organ-system subscores
+# (Vincent et al., 1996): Respiration (PaO2, FiO2), Coagulation (Platelets),
+# Liver (Bilirubin), Cardiovascular (MAP / NIMAP), CNS (GCS), Renal (Creatinine, UrineOutputSum).
+SOFA_DEFINING_COLS = (
+    "PaO2_first", "PaO2_last",
+    "FiO2_first", "FiO2_last",
+    "Platelets_first", "Platelets_last",
+    "Bilirubin_first", "Bilirubin_last",
+    "MAP_first", "MAP_highest", "MAP_last", "MAP_lowest", "MAP_median",
+    "NIMAP_first", "NIMAP_highest", "NIMAP_last", "NIMAP_lowest", "NIMAP_median",
+    "GCS_first", "GCS_highest", "GCS_last", "GCS_lowest", "GCS_median",
+    "Creatinine_first", "Creatinine_last",
+    "UrineOutputSum",
+)
+
+# Secondary algebraic/protocol proxies for SOFA subscores:
+# Mechanical ventilation (respiratory support condition for SOFA Resp >= 3)
+# and Systolic/Diastolic BP (MAP ~ 1/3 SysABP + 2/3 DiasABP).
+SOFA_PROXY_COLS = (
+    "MechVentDuration", "MechVentLast8Hour", "MechVentStartTime",
+    "SysABP_first", "SysABP_highest", "SysABP_last", "SysABP_lowest", "SysABP_median",
+    "DiasABP_first", "DiasABP_highest", "DiasABP_last", "DiasABP_lowest", "DiasABP_median",
+    "NISysABP_first", "NISysABP_highest", "NISysABP_last", "NISysABP_lowest", "NISysABP_median",
+    "NIDiasABP_first", "NIDiasABP_highest", "NIDiasABP_last", "NIDiasABP_lowest", "NIDiasABP_median",
+)
+
 
 def _load_base_splits(
     x_path: str = "data/xTrain.csv",
@@ -86,6 +112,8 @@ def load_classification_splits(
 def load_regression_splits(
     x_path: str = "data/xTrain.csv",
     y_path: str = "data/yTrain.csv",
+    exclude_sofa_defining: bool = False,
+    exclude_sofa_proxies: bool = False,
     test_size: float = 0.20,
     random_state: int = 42,
 ):
@@ -93,6 +121,8 @@ def load_regression_splits(
     Load 80/20 splits for continuous SOFA score regression.
     Excludes patients missing SOFA (SOFA == -1) rather than imputing the target,
     and drops both SOFA (target) and SAPS-I (overlapping severity score) from X.
+    Optionally drops the 26 direct SOFA-defining organ-system features (and 23
+    algebraic/protocol proxies) to prevent mathematical target leakage.
     """
     X_dev, X_test, _, _ = _load_base_splits(
         x_path, y_path, test_size=test_size, random_state=random_state
@@ -105,6 +135,11 @@ def load_regression_splits(
     y_test = X_test.loc[test_valid, SOFA_COL].astype(float).reset_index(drop=True)
 
     drop = [c for c in SEVERITY_SCORE_COLS if c in X_dev.columns]
+    if exclude_sofa_defining:
+        drop.extend([c for c in SOFA_DEFINING_COLS if c in X_dev.columns])
+    if exclude_sofa_proxies:
+        drop.extend([c for c in SOFA_PROXY_COLS if c in X_dev.columns])
+    drop = list(dict.fromkeys(drop))
     X_dev = X_dev.loc[dev_valid].drop(columns=drop).reset_index(drop=True)
     X_test = X_test.loc[test_valid].drop(columns=drop).reset_index(drop=True)
     return X_dev, X_test, y_dev, y_test
@@ -174,6 +209,8 @@ def build_preprocessor(
     lower_q: float = 0.01,
     upper_q: float = 0.99,
     add_missing_flags: bool = True,
+    use_winsorization: bool = True,
+    use_yeo_johnson: bool = True,
 ) -> Pipeline:
     """
     Build the shared leakage-free preprocessing Pipeline fitted strictly inside
@@ -186,14 +223,13 @@ def build_preprocessor(
            - Binary (0/1): mode impute only (kept UNSCALED for interpretability).
            - Missingness flags (optional): built-in MissingIndicator (0/1, unscaled).
     """
-    continuous_pipe = Pipeline(
-        [
-            ("impute", SimpleImputer(strategy="median")),
-            ("clip_outliers", QuantileClipper(lower_q=lower_q, upper_q=upper_q)),
-            ("pre_scale", StandardScaler()),
-            ("yeo_johnson", PowerTransformer(method="yeo-johnson", standardize=True)),
-        ]
-    )
+    cont_steps = [("impute", SimpleImputer(strategy="median"))]
+    if use_winsorization:
+        cont_steps.append(("clip_outliers", QuantileClipper(lower_q=lower_q, upper_q=upper_q)))
+    cont_steps.append(("pre_scale", StandardScaler()))
+    if use_yeo_johnson:
+        cont_steps.append(("yeo_johnson", PowerTransformer(method="yeo-johnson", standardize=True)))
+    continuous_pipe = Pipeline(cont_steps)
 
     binary_pipe = Pipeline(
         [
