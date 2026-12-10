@@ -235,6 +235,8 @@ def main() -> None:
         "svm_classification.py",
         "gbdt_classification.py",
         "compare_and_ablate.py",
+        "build_feature_rankings.py",
+        "feature_tier_and_sofa_experiments.py",
         "generate_figures.py",
     ]
     res_static = check_static_golden_rule(files)

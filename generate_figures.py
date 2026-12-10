@@ -1020,6 +1020,187 @@ def build_fig6_ablations_and_importance(svm_data: dict, gbdt_data: dict, comp_da
     return "\n".join(parts)
 
 
+# ==============================================================================
+# FIGURE 7: SOFA-Domain Exclusion & Clinical Cost/Invasiveness Tier Analysis
+# ==============================================================================
+def build_fig7_feature_tiers_and_sofa_exclusion(tier_data: dict) -> str:
+    W, H = 860, 860
+    exp_a = tier_data["experiment_a_sofa_exclusion"]
+    exp_b = tier_data["experiment_b_cost_tiers"]
+
+    model_order = ["SVM (Linear)", "SVM (RBF)", "GBDT (HistGB)", "Ensemble (RBF+GBDT)"]
+    colors = {
+        "SVM (Linear)": "#64748b",
+        "SVM (RBF)": "#2563eb",
+        "GBDT (HistGB)": "#059669",
+        "Ensemble (RBF+GBDT)": "#7c3aed",
+    }
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W/2}" y="30" text-anchor="middle" font-family="{FONT}" font-size="18" font-weight="700" fill="#0f172a">'
+        "Mortality Classification: SOFA-Domain Exclusion &amp; Clinical Cost Tiers</text>",
+        f'<text x="{W/2}" y="49" text-anchor="middle" font-family="{FONT}" font-size="11.8" fill="#475569">'
+        f"10-fold nested CV on dev set (n = {tier_data['n_dev']:,}); ranks defined in data/feature_cost_invasiveness.csv (test sealed)</text>",
+    ]
+
+    # ---------------- PANEL A1 (Top Left): SOFA-Exclusion ROC-AUC ----------------
+    a_specs = [
+        ("All 117 Raw Features", "All 117\nRaw"),
+        ("No SOFA-Defining (91 raw)", "No SOFA-Def.\n(91 raw)"),
+        ("SOFA-Lasso Selected Non-Def.", "SOFA-Lasso\nSurrogates"),
+        ("Strict Indirect (68 raw)", "Strict Ind.\n(68 raw)"),
+    ]
+    ax0, ay0, aw, ah = 66, 94, 368, 225
+    parts.append(
+        f'<text x="{ax0}" y="78" font-family="{FONT}" font-size="13" font-weight="700" fill="#1e293b">'
+        "A. SOFA-Domain Exclusion: ROC-AUC</text>"
+    )
+    ymin_a, ymax_a = 0.72, 0.90
+    def map_ya(v: float) -> float:
+        return ay0 + ah - (max(ymin_a, min(ymax_a, v)) - ymin_a) / (ymax_a - ymin_a) * ah
+
+    for tk in [0.72, 0.76, 0.80, 0.84, 0.88]:
+        yy = map_ya(tk)
+        parts.append(f'<line x1="{ax0}" y1="{yy:.1f}" x2="{ax0+aw}" y2="{yy:.1f}" stroke="#e2e8f0" stroke-width="0.9"/>')
+        parts.append(f'<text x="{ax0-7}" y="{yy+3.5:.1f}" text-anchor="end" font-family="{FONT}" font-size="10" fill="#475569">{tk:.2f}</text>')
+    parts.append(f'<line x1="{ax0}" y1="{ay0}" x2="{ax0}" y2="{ay0+ah}" stroke="#334155" stroke-width="1.2"/>')
+    parts.append(f'<line x1="{ax0}" y1="{ay0+ah}" x2="{ax0+aw}" y2="{ay0+ah}" stroke="#334155" stroke-width="1.2"/>')
+
+    gw = aw / len(a_specs)
+    bw_bar, bgap = 16, 3
+    tot_bw = len(model_order) * bw_bar + (len(model_order) - 1) * bgap
+    for gi, (akey, albl) in enumerate(a_specs):
+        gxc = ax0 + (gi + 0.5) * gw
+        sx = gxc - tot_bw / 2
+        lines = albl.split("\n")
+        parts.append(f'<text x="{gxc:.1f}" y="{ay0+ah+15}" text-anchor="middle" font-family="{FONT}" font-size="9.8" font-weight="600" fill="#1e293b">{esc(lines[0])}</text>')
+        parts.append(f'<text x="{gxc:.1f}" y="{ay0+ah+27}" text-anchor="middle" font-family="{FONT}" font-size="9.2" fill="#475569">{esc(lines[1])}</text>')
+        for mi, mn in enumerate(model_order):
+            s = exp_a[akey]["models"][mn]["roc_auc"]
+            bx = sx + mi * (bw_bar + bgap)
+            by = map_ya(s["mean"])
+            parts.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw_bar}" height="{(ay0+ah)-by:.1f}" rx="2" fill="{colors[mn]}" fill-opacity="0.88"/>')
+            yt, yb = map_ya(s["mean"] + s["std"]), map_ya(s["mean"] - s["std"])
+            cx = bx + bw_bar / 2
+            parts.append(f'<line x1="{cx:.1f}" y1="{yt:.1f}" x2="{cx:.1f}" y2="{yb:.1f}" stroke="#0f172a" stroke-width="1.0"/>')
+            if mn == "Ensemble (RBF+GBDT)":
+                parts.append(f'<text x="{cx:.1f}" y="{yt-4:.1f}" text-anchor="middle" font-family="{FONT}" font-size="8.6" font-weight="700" fill="#5b21b6">{s["mean"]:.3f}</text>')
+
+    # ---------------- PANEL A2 (Top Right): SOFA-Exclusion PR-AUC ----------------
+    rx0, ry0, rw, rh = 478, 94, 348, 225
+    parts.append(
+        f'<text x="{rx0}" y="78" font-family="{FONT}" font-size="13" font-weight="700" fill="#1e293b">'
+        "B. SOFA-Domain Exclusion: PR-AUC</text>"
+    )
+    ymin_r, ymax_r = 0.25, 0.62
+    def map_yr(v: float) -> float:
+        return ry0 + rh - (max(ymin_r, min(ymax_r, v)) - ymin_r) / (ymax_r - ymin_r) * rh
+
+    for tk in [0.25, 0.35, 0.45, 0.55]:
+        yy = map_yr(tk)
+        parts.append(f'<line x1="{rx0}" y1="{yy:.1f}" x2="{rx0+rw}" y2="{yy:.1f}" stroke="#e2e8f0" stroke-width="0.9"/>')
+        parts.append(f'<text x="{rx0-7}" y="{yy+3.5:.1f}" text-anchor="end" font-family="{FONT}" font-size="10" fill="#475569">{tk:.2f}</text>')
+    parts.append(f'<line x1="{rx0}" y1="{ry0}" x2="{rx0}" y2="{ry0+rh}" stroke="#334155" stroke-width="1.2"/>')
+    parts.append(f'<line x1="{rx0}" y1="{ry0+rh}" x2="{rx0+rw}" y2="{ry0+rh}" stroke="#334155" stroke-width="1.2"/>')
+
+    gw_r = rw / len(a_specs)
+    bw_r, gap_r = 15, 2.5
+    tot_br = len(model_order) * bw_r + (len(model_order) - 1) * gap_r
+    for gi, (akey, albl) in enumerate(a_specs):
+        gxc = rx0 + (gi + 0.5) * gw_r
+        sx = gxc - tot_br / 2
+        lines = albl.split("\n")
+        parts.append(f'<text x="{gxc:.1f}" y="{ry0+rh+15}" text-anchor="middle" font-family="{FONT}" font-size="9.8" font-weight="600" fill="#1e293b">{esc(lines[0])}</text>')
+        parts.append(f'<text x="{gxc:.1f}" y="{ry0+rh+27}" text-anchor="middle" font-family="{FONT}" font-size="9.2" fill="#475569">{esc(lines[1])}</text>')
+        for mi, mn in enumerate(model_order):
+            s = exp_a[akey]["models"][mn]["pr_auc"]
+            bx = sx + mi * (bw_r + gap_r)
+            by = map_yr(s["mean"])
+            parts.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw_r}" height="{(ry0+rh)-by:.1f}" rx="2" fill="{colors[mn]}" fill-opacity="0.88"/>')
+            yt, yb = map_yr(s["mean"] + s["std"]), map_yr(s["mean"] - s["std"])
+            cx = bx + bw_r / 2
+            parts.append(f'<line x1="{cx:.1f}" y1="{yt:.1f}" x2="{cx:.1f}" y2="{yb:.1f}" stroke="#0f172a" stroke-width="1.0"/>')
+            if mn == "Ensemble (RBF+GBDT)":
+                parts.append(f'<text x="{cx:.1f}" y="{yt-4:.1f}" text-anchor="middle" font-family="{FONT}" font-size="8.6" font-weight="700" fill="#5b21b6">{s["mean"]:.3f}</text>')
+
+    # Shared legend under Panels A & B
+    ly = ay0 + ah + 47
+    for idx, mn in enumerate(model_order):
+        lx = 115 + idx * 165
+        parts.append(f'<rect x="{lx}" y="{ly-9}" width="11" height="11" rx="2" fill="{colors[mn]}"/>')
+        parts.append(f'<text x="{lx+15}" y="{ly}" font-family="{FONT}" font-size="10.8" font-weight="600" fill="#1e293b">{esc(mn)}</text>')
+
+    # ---------------- PANEL C (Bottom): Cumulative Clinical Cost / Invasiveness Tier Curve ----------------
+    tier_specs = [
+        ("Rank <= 1: Bedside Non-Invasive", "Rank <= 1\nBedside Only\n(45 raw / 40 kept)"),
+        ("Rank <= 2: + Routine Venous Labs", "Rank <= 2\n+ Routine BMP/CBC\n(68 raw / 63 kept)"),
+        ("Rank <= 3: + Specialized Labs (Lactate)", "Rank <= 3\n+ Lactate/Targeted\n(86 raw / 65 kept)"),
+        ("Rank <= 4: All 117 (+ Arterial/ABG/Vent)", "Rank <= 4\n+ Arterial/ABG/Vent\n(117 raw / 91 kept)"),
+    ]
+    cx0, cy0, cw, ch = 82, 428, 708, 338
+    parts.append(
+        f'<text x="42" y="408" font-family="{FONT}" font-size="13.8" font-weight="700" fill="#1e293b">'
+        "C. Cumulative Clinical Cost &amp; Invasiveness Tiers: ROC-AUC (solid) &amp; PR-AUC (dashed)</text>"
+    )
+    ymin_c, ymax_c = 0.35, 0.90
+    def map_xc(idx: int) -> float:
+        return cx0 + 52 + idx * ((cw - 104) / (len(tier_specs) - 1))
+    def map_yc(v: float) -> float:
+        return cy0 + ch - (max(ymin_c, min(ymax_c, v)) - ymin_c) / (ymax_c - ymin_c) * ch
+
+    for tk in [0.40, 0.50, 0.60, 0.70, 0.80, 0.90]:
+        yy = map_yc(tk)
+        parts.append(f'<line x1="{cx0}" y1="{yy:.1f}" x2="{cx0+cw}" y2="{yy:.1f}" stroke="#e2e8f0" stroke-width="1"/>')
+        parts.append(f'<text x="{cx0-9}" y="{yy+4:.1f}" text-anchor="end" font-family="{FONT}" font-size="10.8" fill="#475569">{tk:.2f}</text>')
+    for idx, (_, tlbl) in enumerate(tier_specs):
+        xx = map_xc(idx)
+        parts.append(f'<line x1="{xx:.1f}" y1="{cy0}" x2="{xx:.1f}" y2="{cy0+ch}" stroke="#f1f5f9" stroke-width="1"/>')
+        lns = tlbl.split("\n")
+        parts.append(f'<text x="{xx:.1f}" y="{cy0+ch+17}" text-anchor="middle" font-family="{FONT}" font-size="10.8" font-weight="700" fill="#1e293b">{esc(lns[0])}</text>')
+        parts.append(f'<text x="{xx:.1f}" y="{cy0+ch+31}" text-anchor="middle" font-family="{FONT}" font-size="9.8" fill="#334155">{esc(lns[1])}</text>')
+        parts.append(f'<text x="{xx:.1f}" y="{cy0+ch+44}" text-anchor="middle" font-family="{FONT}" font-size="9.2" fill="#64748b">{esc(lns[2])}</text>')
+
+    parts.append(f'<line x1="{cx0}" y1="{cy0}" x2="{cx0}" y2="{cy0+ch}" stroke="#334155" stroke-width="1.3"/>')
+    parts.append(f'<line x1="{cx0}" y1="{cy0+ch}" x2="{cx0+cw}" y2="{cy0+ch}" stroke="#334155" stroke-width="1.3"/>')
+    parts.append(f'<text x="26" y="{cy0+ch/2}" text-anchor="middle" font-family="{FONT}" font-size="11.8" font-weight="600" fill="#334155" transform="rotate(-90 26 {cy0+ch/2})">10-Fold Nested CV Score</text>')
+    parts.append(f'<text x="{cx0+cw/2}" y="{cy0+ch+66}" text-anchor="middle" font-family="{FONT}" font-size="11.8" font-weight="600" fill="#334155">Cumulative Clinical Acquisition Cost / Invasiveness Tier (Least &#8594; Most Invasive)</text>')
+
+    for mn in model_order:
+        col = colors[mn]
+        roc_pts = []
+        pr_pts = []
+        for idx, (tkey, _) in enumerate(tier_specs):
+            roc_v = exp_b[tkey]["models"][mn]["roc_auc"]["mean"]
+            pr_v = exp_b[tkey]["models"][mn]["pr_auc"]["mean"]
+            roc_pts.append((map_xc(idx), map_yc(roc_v), roc_v))
+            pr_pts.append((map_xc(idx), map_yc(pr_v), pr_v))
+        sw = "2.8" if mn == "Ensemble (RBF+GBDT)" else "2.0"
+        parts.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y, _ in roc_pts)}" fill="none" stroke="{col}" stroke-width="{sw}"/>')
+        parts.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y, _ in pr_pts)}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-dasharray="5,3"/>')
+        for x, y, v in roc_pts:
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.0" fill="{col}" stroke="#ffffff" stroke-width="1"/>')
+            if mn == "Ensemble (RBF+GBDT)":
+                parts.append(f'<text x="{x:.1f}" y="{y-10:.1f}" text-anchor="middle" font-family="{FONT}" font-size="10" font-weight="700" fill="#5b21b6">{v:.4f}</text>')
+        for x, y, v in pr_pts:
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" fill="#ffffff" stroke="{col}" stroke-width="2"/>')
+            if mn == "Ensemble (RBF+GBDT)":
+                parts.append(f'<text x="{x:.1f}" y="{y-9:.1f}" text-anchor="middle" font-family="{FONT}" font-size="9.8" font-weight="700" fill="#5b21b6">{v:.4f}</text>')
+
+    # Legend in middle open space between ROC-AUC (~0.80-0.86) and PR-AUC (~0.40-0.54)
+    parts.append(
+        f'<rect x="{cx0+cw-255}" y="{cy0+112}" width="245" height="58" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1"/>'
+        f'<line x1="{cx0+cw-244}" y1="{cy0+130}" x2="{cx0+cw-218}" y2="{cy0+130}" stroke="#334155" stroke-width="2.4"/>'
+        f'<text x="{cx0+cw-210}" y="{cy0+134}" font-family="{FONT}" font-size="10.5" fill="#1e293b">Solid lines: ROC-AUC (top group)</text>'
+        f'<line x1="{cx0+cw-244}" y1="{cy0+151}" x2="{cx0+cw-218}" y2="{cy0+151}" stroke="#334155" stroke-width="2.2" stroke-dasharray="5,3"/>'
+        f'<text x="{cx0+cw-210}" y="{cy0+155}" font-family="{FONT}" font-size="10.5" fill="#1e293b">Dashed lines: PR-AUC (bottom group)</text>'
+    )
+
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
 def main() -> None:
     FIGURES_DIR.mkdir(exist_ok=True)
     reg_data = json.loads((RESULTS_DIR / "regression_results.json").read_text())
@@ -1035,6 +1216,11 @@ def main() -> None:
         "fig5_classification_performance.svg": build_fig5_classification_performance(svm_data, gbdt_data, comp_data),
         "fig6_ablations_and_importance.svg": build_fig6_ablations_and_importance(svm_data, gbdt_data, comp_data),
     }
+
+    tier_path = RESULTS_DIR / "feature_tier_and_sofa_results.json"
+    if tier_path.exists():
+        tier_data = json.loads(tier_path.read_text())
+        outputs["fig7_feature_tiers_and_sofa_exclusion.svg"] = build_fig7_feature_tiers_and_sofa_exclusion(tier_data)
 
     for fname, content in outputs.items():
         (FIGURES_DIR / fname).write_text(content)

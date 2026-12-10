@@ -83,6 +83,31 @@
       "test_var_calls": [],
       "violations": []
     },
+    "build_feature_rankings.py": {
+      "status": "PASS",
+      "test_var_calls": [],
+      "violations": []
+    },
+    "feature_tier_and_sofa_experiments.py": {
+      "status": "PASS",
+      "test_var_calls": [
+        {
+          "line": 312,
+          "call": "len",
+          "args": [
+            "X_test"
+          ]
+        },
+        {
+          "line": 402,
+          "call": "len",
+          "args": [
+            "X_test"
+          ]
+        }
+      ],
+      "violations": []
+    },
     "generate_figures.py": {
       "status": "PASS",
       "test_var_calls": [],

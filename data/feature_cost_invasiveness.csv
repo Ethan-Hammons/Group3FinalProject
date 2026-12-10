@@ -1,0 +1,118 @@
+feature,base_variable,rank,tier_label,category,is_sofa_defining,is_sofa_proxy,dev_missing_pct,clinical_rationale
+GCS_first,GCS,1,Rank 1: Non-Invasive Bedside,Bedside Neuro Exam,True,False,1.74,"Glasgow Coma Scale bedside neurological exam; zero equipment cost, non-invasive."
+GCS_highest,GCS,1,Rank 1: Non-Invasive Bedside,Bedside Neuro Exam,True,False,1.74,"Glasgow Coma Scale bedside neurological exam; zero equipment cost, non-invasive."
+GCS_last,GCS,1,Rank 1: Non-Invasive Bedside,Bedside Neuro Exam,True,False,1.74,"Glasgow Coma Scale bedside neurological exam; zero equipment cost, non-invasive."
+GCS_lowest,GCS,1,Rank 1: Non-Invasive Bedside,Bedside Neuro Exam,True,False,1.74,"Glasgow Coma Scale bedside neurological exam; zero equipment cost, non-invasive."
+GCS_median,GCS,1,Rank 1: Non-Invasive Bedside,Bedside Neuro Exam,True,False,1.74,"Glasgow Coma Scale bedside neurological exam; zero equipment cost, non-invasive."
+UrineOutputSum,UrineOutputSum,1,Rank 1: Non-Invasive Bedside,Bedside Output,True,False,37.01,Simple bedside urine volume measurement; cheap and easy to obtain.
+Age,Age,1,Rank 1: Non-Invasive Bedside,Demographics & Unit,False,False,0.0,Routine patient intake record; zero cost and zero invasiveness.
+CCU,CCU,1,Rank 1: Non-Invasive Bedside,Demographics & Unit,False,False,0.0,Administrative ICU unit assignment (Coronary Care Unit).
+CSRU,CSRU,1,Rank 1: Non-Invasive Bedside,Demographics & Unit,False,False,0.0,Administrative ICU unit assignment (Cardiac Surgery Recovery Unit).
+Gender,Gender,1,Rank 1: Non-Invasive Bedside,Demographics & Unit,False,False,0.1,Routine patient intake record; zero cost and zero invasiveness.
+Height,Height,1,Rank 1: Non-Invasive Bedside,Demographics & Unit,False,False,48.68,Simple bedside tape/intake measurement; zero invasiveness.
+SICU,SICU,1,Rank 1: Non-Invasive Bedside,Demographics & Unit,False,False,0.0,Administrative ICU unit assignment (Surgical ICU).
+Weight,Weight,1,Rank 1: Non-Invasive Bedside,Demographics & Unit,False,False,8.92,Bed scale or intake measurement; non-invasive and routine.
+Weight_first,Weight,1,Rank 1: Non-Invasive Bedside,Demographics & Unit,False,False,33.23,Bed scale or intake measurement; non-invasive and routine.
+Weight_last,Weight,1,Rank 1: Non-Invasive Bedside,Demographics & Unit,False,False,33.23,Bed scale or intake measurement; non-invasive and routine.
+HR_first,HR,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,1.74,Continuous surface ECG/pulse-oximeter heart rate; non-invasive and standard.
+HR_highest,HR,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,1.74,Continuous surface ECG/pulse-oximeter heart rate; non-invasive and standard.
+HR_last,HR,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,1.74,Continuous surface ECG/pulse-oximeter heart rate; non-invasive and standard.
+HR_lowest,HR,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,1.74,Continuous surface ECG/pulse-oximeter heart rate; non-invasive and standard.
+HR_median,HR,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,1.74,Continuous surface ECG/pulse-oximeter heart rate; non-invasive and standard.
+NIDiasABP_first,NIDiasABP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,True,12.85,Standard external oscillometric blood-pressure cuff (diastolic); non-invasive.
+NIDiasABP_highest,NIDiasABP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,True,12.85,Standard external oscillometric blood-pressure cuff (diastolic); non-invasive.
+NIDiasABP_last,NIDiasABP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,True,12.85,Standard external oscillometric blood-pressure cuff (diastolic); non-invasive.
+NIDiasABP_lowest,NIDiasABP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,True,12.85,Standard external oscillometric blood-pressure cuff (diastolic); non-invasive.
+NIDiasABP_median,NIDiasABP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,True,12.85,Standard external oscillometric blood-pressure cuff (diastolic); non-invasive.
+NIMAP_first,NIMAP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,True,False,12.85,Standard external oscillometric blood-pressure cuff (mean arterial); non-invasive.
+NIMAP_highest,NIMAP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,True,False,12.85,Standard external oscillometric blood-pressure cuff (mean arterial); non-invasive.
+NIMAP_last,NIMAP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,True,False,12.85,Standard external oscillometric blood-pressure cuff (mean arterial); non-invasive.
+NIMAP_lowest,NIMAP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,True,False,12.85,Standard external oscillometric blood-pressure cuff (mean arterial); non-invasive.
+NIMAP_median,NIMAP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,True,False,12.85,Standard external oscillometric blood-pressure cuff (mean arterial); non-invasive.
+NISysABP_first,NISysABP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,True,12.81,Standard external oscillometric blood-pressure cuff (systolic); non-invasive.
+NISysABP_highest,NISysABP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,True,12.81,Standard external oscillometric blood-pressure cuff (systolic); non-invasive.
+NISysABP_last,NISysABP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,True,12.81,Standard external oscillometric blood-pressure cuff (systolic); non-invasive.
+NISysABP_lowest,NISysABP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,True,12.81,Standard external oscillometric blood-pressure cuff (systolic); non-invasive.
+NISysABP_median,NISysABP,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,True,12.81,Standard external oscillometric blood-pressure cuff (systolic); non-invasive.
+RespRate_first,RespRate,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,72.19,Bedside respiratory count or thoracic impedance; non-invasive.
+RespRate_highest,RespRate,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,72.19,Bedside respiratory count or thoracic impedance; non-invasive.
+RespRate_last,RespRate,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,72.19,Bedside respiratory count or thoracic impedance; non-invasive.
+RespRate_lowest,RespRate,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,72.19,Bedside respiratory count or thoracic impedance; non-invasive.
+RespRate_median,RespRate,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,72.19,Bedside respiratory count or thoracic impedance; non-invasive.
+Temp_first,Temp,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,1.74,Standard oral/tympanic/surface thermometer; cheap and non-invasive.
+Temp_highest,Temp,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,1.74,Standard oral/tympanic/surface thermometer; cheap and non-invasive.
+Temp_last,Temp,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,1.74,Standard oral/tympanic/surface thermometer; cheap and non-invasive.
+Temp_lowest,Temp,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,1.74,Standard oral/tympanic/surface thermometer; cheap and non-invasive.
+Temp_median,Temp,1,Rank 1: Non-Invasive Bedside,Non-Invasive Vitals,False,False,1.74,Standard oral/tympanic/surface thermometer; cheap and non-invasive.
+BUN_first,BUN,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,1.67,Routine blood urea nitrogen on standard chemistry panel.
+BUN_last,BUN,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,1.67,Routine blood urea nitrogen on standard chemistry panel.
+Creatinine_first,Creatinine,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,True,False,1.67,Routine serum creatinine on standard chemistry panel.
+Creatinine_last,Creatinine,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,True,False,1.67,Routine serum creatinine on standard chemistry panel.
+Glucose_first,Glucose,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,2.64,Routine venous/point-of-care glucose assay; inexpensive and ubiquitous.
+Glucose_highest,Glucose,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,2.64,Routine venous/point-of-care glucose assay; inexpensive and ubiquitous.
+Glucose_last,Glucose,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,2.64,Routine venous/point-of-care glucose assay; inexpensive and ubiquitous.
+Glucose_lowest,Glucose,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,2.64,Routine venous/point-of-care glucose assay; inexpensive and ubiquitous.
+Glucose_median,Glucose,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,2.64,Routine venous/point-of-care glucose assay; inexpensive and ubiquitous.
+HCO3_first,HCO3,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,1.84,Standard venous serum bicarbonate on routine chemistry panel.
+HCO3_last,HCO3,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,1.84,Standard venous serum bicarbonate on routine chemistry panel.
+K_first,K,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,2.15,Standard venous serum potassium on routine automated chemistry panel.
+K_last,K,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,2.15,Standard venous serum potassium on routine automated chemistry panel.
+Mg_first,Mg,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,2.64,Routine venous serum magnesium electrolyte assay.
+Mg_last,Mg,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,2.64,Routine venous serum magnesium electrolyte assay.
+Na_first,Na,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,1.88,Standard venous serum sodium on routine automated chemistry panel.
+Na_last,Na,2,Rank 2: Routine Venous Labs (BMP/CBC),Basic Metabolic Panel,False,False,1.88,Standard venous serum sodium on routine automated chemistry panel.
+HCT_first,HCT,2,Rank 2: Routine Venous Labs (BMP/CBC),Complete Blood Count,False,False,1.63,Routine venous hematocrit on automated CBC panel.
+HCT_last,HCT,2,Rank 2: Routine Venous Labs (BMP/CBC),Complete Blood Count,False,False,1.63,Routine venous hematocrit on automated CBC panel.
+Platelets_first,Platelets,2,Rank 2: Routine Venous Labs (BMP/CBC),Complete Blood Count,True,False,1.77,Routine venous platelet count on automated CBC panel.
+Platelets_last,Platelets,2,Rank 2: Routine Venous Labs (BMP/CBC),Complete Blood Count,True,False,1.77,Routine venous platelet count on automated CBC panel.
+WBC_first,WBC,2,Rank 2: Routine Venous Labs (BMP/CBC),Complete Blood Count,False,False,2.36,Routine venous white blood cell count on automated CBC panel.
+WBC_last,WBC,2,Rank 2: Routine Venous Labs (BMP/CBC),Complete Blood Count,False,False,2.36,Routine venous white blood cell count on automated CBC panel.
+TroponinI_first,TroponinI,3,Rank 3: Specialized Venous Assays,Cardiac Biomarker,False,False,94.97,High-cost targeted cardiac injury immunoassay ordered for suspected ischemia.
+TroponinI_last,TroponinI,3,Rank 3: Specialized Venous Assays,Cardiac Biomarker,False,False,94.97,High-cost targeted cardiac injury immunoassay ordered for suspected ischemia.
+TroponinT_first,TroponinT,3,Rank 3: Specialized Venous Assays,Cardiac Biomarker,False,False,78.4,High-cost targeted cardiac injury immunoassay ordered for suspected ischemia.
+TroponinT_last,TroponinT,3,Rank 3: Specialized Venous Assays,Cardiac Biomarker,False,False,78.4,High-cost targeted cardiac injury immunoassay ordered for suspected ischemia.
+ALP_first,ALP,3,Rank 3: Specialized Venous Assays,Hepatic / Nutritional Panel,False,False,57.57,Targeted alkaline phosphatase liver enzyme assay.
+ALP_last,ALP,3,Rank 3: Specialized Venous Assays,Hepatic / Nutritional Panel,False,False,57.57,Targeted alkaline phosphatase liver enzyme assay.
+ALT_first,ALT,3,Rank 3: Specialized Venous Assays,Hepatic / Nutritional Panel,False,False,56.74,Targeted alanine aminotransferase liver enzyme assay.
+ALT_last,ALT,3,Rank 3: Specialized Venous Assays,Hepatic / Nutritional Panel,False,False,56.74,Targeted alanine aminotransferase liver enzyme assay.
+AST_first,AST,3,Rank 3: Specialized Venous Assays,Hepatic / Nutritional Panel,False,False,56.63,Targeted aspartate aminotransferase liver enzyme assay.
+AST_last,AST,3,Rank 3: Specialized Venous Assays,Hepatic / Nutritional Panel,False,False,56.63,Targeted aspartate aminotransferase liver enzyme assay.
+Albumin_first,Albumin,3,Rank 3: Specialized Venous Assays,Hepatic / Nutritional Panel,False,False,59.38,Targeted hepatic/nutritional blood assay beyond basic BMP.
+Albumin_last,Albumin,3,Rank 3: Specialized Venous Assays,Hepatic / Nutritional Panel,False,False,59.38,Targeted hepatic/nutritional blood assay beyond basic BMP.
+Bilirubin_first,Bilirubin,3,Rank 3: Specialized Venous Assays,Hepatic / Nutritional Panel,True,False,56.7,Targeted serum bilirubin liver panel assay.
+Bilirubin_last,Bilirubin,3,Rank 3: Specialized Venous Assays,Hepatic / Nutritional Panel,True,False,56.7,Targeted serum bilirubin liver panel assay.
+Cholesterol_first,Cholesterol,3,Rank 3: Specialized Venous Assays,Lipid Panel,False,False,92.26,Specialized venous lipid panel; rarely needed for acute ICU triage.
+Cholesterol_last,Cholesterol,3,Rank 3: Specialized Venous Assays,Lipid Panel,False,False,92.26,Specialized venous lipid panel; rarely needed for acute ICU triage.
+Lactate_first,Lactate,3,Rank 3: Specialized Venous Assays,Perfusion / Shock Assay,False,False,45.0,Targeted blood lactate assay requiring rapid processing/analyzer; ordered selectively.
+Lactate_last,Lactate,3,Rank 3: Specialized Venous Assays,Perfusion / Shock Assay,False,False,45.0,Targeted blood lactate assay requiring rapid processing/analyzer; ordered selectively.
+PaCO2_first,PaCO2,4,Rank 4: Invasive Arterial / ABG / Vent,Arterial Blood Gas,False,False,24.06,Arterial partial pressure of CO2 requiring arterial blood gas sampling.
+PaCO2_last,PaCO2,4,Rank 4: Invasive Arterial / ABG / Vent,Arterial Blood Gas,False,False,24.06,Arterial partial pressure of CO2 requiring arterial blood gas sampling.
+PaO2_first,PaO2,4,Rank 4: Invasive Arterial / ABG / Vent,Arterial Blood Gas,True,False,24.03,Arterial partial pressure of oxygen requiring arterial blood gas sampling.
+PaO2_last,PaO2,4,Rank 4: Invasive Arterial / ABG / Vent,Arterial Blood Gas,True,False,24.03,Arterial partial pressure of oxygen requiring arterial blood gas sampling.
+SaO2_first,SaO2,4,Rank 4: Invasive Arterial / ABG / Vent,Arterial Blood Gas,False,False,55.56,Arterial oxyhemoglobin saturation from ABG co-oximetry.
+SaO2_highest,SaO2,4,Rank 4: Invasive Arterial / ABG / Vent,Arterial Blood Gas,False,False,55.56,Arterial oxyhemoglobin saturation from ABG co-oximetry.
+SaO2_last,SaO2,4,Rank 4: Invasive Arterial / ABG / Vent,Arterial Blood Gas,False,False,55.56,Arterial oxyhemoglobin saturation from ABG co-oximetry.
+SaO2_lowest,SaO2,4,Rank 4: Invasive Arterial / ABG / Vent,Arterial Blood Gas,False,False,55.56,Arterial oxyhemoglobin saturation from ABG co-oximetry.
+SaO2_median,SaO2,4,Rank 4: Invasive Arterial / ABG / Vent,Arterial Blood Gas,False,False,55.56,Arterial oxyhemoglobin saturation from ABG co-oximetry.
+pH_first,pH,4,Rank 4: Invasive Arterial / ABG / Vent,Arterial Blood Gas,False,False,23.85,Arterial blood gas pH requiring painful arterial puncture or indwelling arterial line.
+pH_last,pH,4,Rank 4: Invasive Arterial / ABG / Vent,Arterial Blood Gas,False,False,23.85,Arterial blood gas pH requiring painful arterial puncture or indwelling arterial line.
+DiasABP_first,DiasABP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,False,True,31.11,Requires invasive arterial catheterization for diastolic BP.
+DiasABP_highest,DiasABP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,False,True,31.11,Requires invasive arterial catheterization for diastolic BP.
+DiasABP_last,DiasABP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,False,True,31.11,Requires invasive arterial catheterization for diastolic BP.
+DiasABP_lowest,DiasABP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,False,True,31.11,Requires invasive arterial catheterization for diastolic BP.
+DiasABP_median,DiasABP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,False,True,31.11,Requires invasive arterial catheterization for diastolic BP.
+MAP_first,MAP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,True,False,30.94,Requires invasive arterial catheterization for continuous mean arterial pressure.
+MAP_highest,MAP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,True,False,30.94,Requires invasive arterial catheterization for continuous mean arterial pressure.
+MAP_last,MAP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,True,False,30.94,Requires invasive arterial catheterization for continuous mean arterial pressure.
+MAP_lowest,MAP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,True,False,30.94,Requires invasive arterial catheterization for continuous mean arterial pressure.
+MAP_median,MAP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,True,False,30.94,Requires invasive arterial catheterization for continuous mean arterial pressure.
+SysABP_first,SysABP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,False,True,31.11,Requires invasive arterial catheterization (radial/femoral line) for systolic BP.
+SysABP_highest,SysABP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,False,True,31.11,Requires invasive arterial catheterization (radial/femoral line) for systolic BP.
+SysABP_last,SysABP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,False,True,31.11,Requires invasive arterial catheterization (radial/femoral line) for systolic BP.
+SysABP_lowest,SysABP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,False,True,31.11,Requires invasive arterial catheterization (radial/femoral line) for systolic BP.
+SysABP_median,SysABP,4,Rank 4: Invasive Arterial / ABG / Vent,Invasive Arterial Line,False,True,31.11,Requires invasive arterial catheterization (radial/femoral line) for systolic BP.
+MechVentDuration,MechVentDuration,4,Rank 4: Invasive Arterial / ABG / Vent,Mechanical Ventilation,False,True,37.01,Requires invasive endotracheal intubation and ICU ventilator management.
+MechVentLast8Hour,MechVentLast8Hour,4,Rank 4: Invasive Arterial / ABG / Vent,Mechanical Ventilation,False,True,37.01,Requires invasive endotracheal intubation and ICU ventilator management.
+MechVentStartTime,MechVentStartTime,4,Rank 4: Invasive Arterial / ABG / Vent,Mechanical Ventilation,False,True,37.01,Requires invasive endotracheal intubation and ICU ventilator management.
+FiO2_first,FiO2,4,Rank 4: Invasive Arterial / ABG / Vent,Respiratory Support / Vent,True,False,32.26,Fraction of inspired oxygen tracked primarily on high-flow/ventilator circuits.
+FiO2_last,FiO2,4,Rank 4: Invasive Arterial / ABG / Vent,Respiratory Support / Vent,True,False,32.26,Fraction of inspired oxygen tracked primarily on high-flow/ventilator circuits.

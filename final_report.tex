@@ -83,6 +83,9 @@ A subtle pitfall in clinical severity modeling is \emph{mathematical (definition
     \item \textbf{Strict Indirect Sensitivity Regime (68 raw $\rightarrow$ 84 preprocessed):} Additionally excludes 23 algebraic and protocol proxies---mechanical ventilation (\texttt{MechVent*}, which governs respiratory \texttt{SOFA} $\ge 3$) and systolic/diastolic blood pressures (\texttt{SysABP*}, \texttt{DiasABP*}, \texttt{NISysABP*}, \texttt{NIDiasABP*}, which algebraically approximate $\text{MAP} \approx \frac{1}{3}\text{SBP} + \frac{2}{3}\text{DBP}$).
 \end{enumerate}
 
+\subsection{Clinical Cost and Invasiveness Feature Taxonomy}
+To evaluate real-world deployment in resource-constrained or early-triage settings~\citep{lones2021pitfalls}, we curated an editable metadata table (\texttt{data/feature\_cost\_invasiveness.csv}) assigning each of the 117 raw predictors an ordinal acquisition rank from 1 (cheapest, non-invasive) to 4 (most invasive): \textbf{Rank~1} (45 raw / 40 retained $\le 50\%$ missing: demographics, ICU unit, HR, temperature, cuff BP \texttt{NI*ABP*}, bedside \texttt{GCS}, and \texttt{UrineOutputSum}); \textbf{Rank~2} (23 raw / 23 retained: routine venous Basic Metabolic Panel and CBC); \textbf{Rank~3} (18 raw / 2 retained: targeted venous assays---predominantly \texttt{Lactate}, while sparse liver, lipid, and troponin panels are filtered at $>50\%$ missingness); and \textbf{Rank~4} (31 raw / 26 retained: invasive arterial catheter BP \texttt{Sys/Dias/MAP}, arterial blood gases \texttt{pH}/\texttt{PaO2}/\texttt{PaCO2}/\texttt{SaO2}, \texttt{FiO2}, and mechanical ventilation).
+
 % ==============================================================================
 \section{Methods}
 % ==============================================================================
@@ -122,7 +125,7 @@ Every stage of experimentation was governed by a multi-layered testing battery e
     \item \textbf{Low-Level Ablation Analyses:} On identical 10-fold dev CV splits using modal nested-CV hyperparameters, we systematically removed (a) \texttt{MissingIndicator} flags, (b) $[1\%,99\%]$ Winsorization, (c) Yeo-Johnson normalization, (d) both Winsorization and Yeo-Johnson, (e) \texttt{class\_weight="balanced"}, and (f) composite severity-score exclusion (comparing 117 raw vs.\ 119 features with \texttt{SOFA}/\texttt{SAPS-I}), plus a native-\texttt{NaN} diagnostic for GBDT without imputation or scaling.
     \item \textbf{Statistical Model Comparisons:} Across outer CV folds, we apply the non-parametric paired \textbf{Wilcoxon signed-rank test} (avoiding Gaussian assumptions on fold scores) with \textbf{Bonferroni correction} for all $\binom{4}{2}=6$ pairwise comparisons~\citep{salzberg1997comparing,raschka2020model}. Following~\citet{betensky2019pvalue} and Section~6.4 of~\citet{lones2021pitfalls}, we report exact raw and Bonferroni-adjusted $p$-values alongside two effect sizes: paired Cohen's $d$ and the non-parametric two-sample \textbf{Kolmogorov-Smirnov ($D$) statistic}. At the individual-patient level ($n = 2{,}880$ paired out-of-fold predictions), we apply exact binomial and continuity-corrected \textbf{McNemar's tests} with Bonferroni adjustment.
 \end{itemize}
-All experiments ran deterministically (\texttt{random\_state=42}) in Python 3.14.10 using \texttt{scikit-learn 1.9.1}, \texttt{scipy 1.18.1}, \texttt{pandas 3.1.1}, and \texttt{numpy 2.5.4} across modular scripts (\texttt{preprocess.py}, \texttt{sanity\_checks.py}, \texttt{regression.py}, \texttt{svm\_classification.py}, \texttt{gbdt\_classification.py}, \texttt{compare\_and\_ablate.py}).
+All experiments ran deterministically (\texttt{random\_state=42}) in Python 3.14.10 using \texttt{scikit-learn 1.9.1}, \texttt{scipy 1.18.1}, \texttt{pandas 3.1.1}, and \texttt{numpy 2.5.4} across modular scripts (\texttt{preprocess.py}, \texttt{sanity\_checks.py}, \texttt{regression.py}, \texttt{svm\_classification.py}, \texttt{gbdt\_classification.py}, \texttt{compare\_and\_ablate.py}, \texttt{build\_feature\_rankings.py}, \texttt{feature\_tier\_and\_sofa\_experiments.py}).
 
 % ==============================================================================
 \section{Results}
@@ -297,6 +300,44 @@ Finally, excluding \texttt{SOFA} and \texttt{SAPS-I} from classification preserv
     \label{fig:ablations}
 \end{figure}
 
+\subsection{SOFA-Domain Exclusion and Clinical Cost-Tier Classification}
+Using identical 10-fold outer / 5-fold inner stratified CV on the development set ($n = 2{,}880$), we next tested how mortality classification behaves (a) when removing the six SOFA-defining organ domains (and restricting classifiers solely to non-definitional markers selected strictly inside each training fold by our \texttt{SOFA} Lasso regression), and (b) across cumulative clinical acquisition cost/invasiveness tiers from \texttt{data/feature\_cost\_invasiveness.csv} (Table~\ref{tab:tiers}, Figure~\ref{fig:tiers}).
+
+\begin{table}[H]
+\centering
+\caption{10-Fold Nested CV Mortality Classification Across SOFA-Exclusion Subsets and Cumulative Clinical Cost/Invasiveness Tiers ($n = 2{,}880$ dev; test sealed).}
+\label{tab:tiers}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Experiment / Feature Subset} & \textbf{Preproc.\ Feats} & \textbf{Linear AUC} & \textbf{RBF AUC} & \textbf{GBDT AUC (PR)} & \textbf{Ensemble AUC (PR)} & \textbf{Ens.\ Brier} \\
+\midrule
+\multicolumn{7}{l}{\emph{Experiment A: Classification With vs.\ Without SOFA-Defining Domains}} \\
+All 117 Raw Features (Baseline) & 178 & $0.8369$ & $0.8497$ & $0.8621$ ($0.5311$) & $\mathbf{0.8631}$ ($0.5339$) & $0.0886$ \\
+No SOFA-Defining (91 raw) & 130 & $0.8161$ & $0.8258$ & $0.8176$ ($0.4560$) & $0.8294$ ($0.4784$) & $0.0954$ \\
+SOFA-Lasso Selected Non-Def. & 86.3 & $0.8165$ & $0.8243$ & $0.8184$ ($0.4536$) & $0.8293$ ($0.4785$) & $0.0952$ \\
+Strict Indirect (68 raw) & 84 & $0.7919$ & $0.8087$ & $0.8069$ ($0.4423$) & $0.8143$ ($0.4644$) & $0.0981$ \\
+\midrule
+\multicolumn{7}{l}{\emph{Experiment B: Cumulative Clinical Cost \& Invasiveness Tiers}} \\
+Rank $\le 1$: Bedside Non-Invasive & 76 & $0.8180$ & $0.8226$ & $0.8302$ ($0.4534$) & $0.8344$ ($0.4714$) & $0.0955$ \\
+Rank $\le 2$: + Routine Venous Labs & 122 & $0.8399$ & $0.8463$ & $0.8552$ ($0.4939$) & $0.8597$ ($0.5143$) & $0.0904$ \\
+Rank $\le 3$: + Specialized (\texttt{Lactate}) & 126 & $\mathbf{0.8437}$ & $0.8495$ & $0.8604$ ($0.5149$) & $0.8629$ ($\mathbf{0.5362}$) & $0.0888$ \\
+Rank $\le 4$: + Invasive Arterial/ABG/Vent & 178 & $0.8369$ & $\mathbf{0.8497}$ & $\mathbf{0.8621}$ ($\mathbf{0.5311}$) & $\mathbf{0.8631}$ ($0.5339$) & $\mathbf{0.0886}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Two practical findings stand out. First, removing the 26 SOFA-defining predictors reduces Ensemble ROC-AUC by $-0.0337$ ($0.8631 \rightarrow 0.8294$, Wilcoxon $p = 0.0020$) and drops GBDT more steeply ($-0.0445$) than RBF SVM ($-0.0239$) because \texttt{GCS\_last} is GBDT's single strongest split variable; interestingly, without \texttt{GCS}, RBF SVM outperforms standalone GBDT ($0.8258$ vs.\ $0.8176$) while the Ensemble still leads ($0.8294$). Selecting only the in-fold Lasso \texttt{SOFA}-correlated surrogates ($86.3/130$ features) matches the full non-definitional set ($0.8293$ vs.\ $0.8294$, $p = 0.8457$) while pruning one-third of inputs. Second, across cost/invasiveness tiers, \textbf{purely non-invasive bedside data (Rank $\le 1$)} already attains $0.8344$ ROC-AUC (96.7\% of full-ICU discrimination). Adding cheap routine venous blood work (\textbf{Rank $\le 2$}) yields the largest significant jump ($+0.0253$ Ensemble ROC-AUC to $0.8597$, Wilcoxon $p = 0.0020$, $d = +1.61$), and adding venous \texttt{Lactate} (\textbf{Rank $\le 3$}) reaches $0.8629$ ROC-AUC and the highest PR-AUC ($0.5362$). Crucially, adding all 31 invasive arterial-line, ABG, and ventilator features (\textbf{Rank~4}) adds virtually zero discrimination ($+0.0002$ Ensemble ROC-AUC, $p = 0.4316$; PR-AUC $-0.0023$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\linewidth]{figures/fig7_feature_tiers_and_sofa_exclusion.png}
+    \caption{Feature-subset mortality classification (10-fold dev nested CV). \textbf{A--B:} ROC-AUC and PR-AUC with versus without SOFA-defining predictors and using in-fold Lasso SOFA surrogates. \textbf{C:} Cumulative clinical cost/invasiveness tier curves showing saturation by Rank $\le 3$.}
+    \label{fig:tiers}
+\end{figure}
+
 \subsection{Sealed Holdout Test Set Status (Golden Rule Preservation)}
 In strict adherence to the Golden Rule~\citep{lones2021pitfalls}, \textbf{no model has yet been evaluated on the sealed 20\% holdout cohort} ($n = 689$ regression; $n = 720$ classification). Based exclusively on nested CV development results, our candidate final selections for once-only holdout unsealing are:
 \begin{itemize}
@@ -329,7 +370,7 @@ This study demonstrates how disciplined machine learning methodology transforms 
 
 \textbf{Limitations and Scope Boundaries:} Consistent with Section~6.3 of~\citet{lones2021pitfalls}, these findings apply specifically to the PhysioNet 2012 ICU cohort (drawn from MIMIC-II) and should not be assumed to generalize directly to modern EHR systems, pediatric populations, or hospitals with different lab-ordering protocols without external validation. In particular, because \texttt{MissingIndicator} features encode local clinician ordering behavior, domain shift across institutions could alter their predictive weights. In \texttt{SOFA} regression, excluding 3.65\% of patients with \texttt{SOFA == -1} restricts scope to patients with recorded organ-failure assessments. Additionally, summarizing 48-hour ICU time series into five static statistics discards fine-grained temporal slopes that sequence models could exploit. Finally, our preprocessing ablation revealed that while Yeo-Johnson eliminated skewness cleanly for linear models and left GBDT invariant, omitting Yeo-Johnson improved RBF SVM ROC-AUC by $+0.0116$, illustrating a genuine trade-off between maintaining a uniform cross-model pipeline and tailoring transformations to kernel geometry.
 
-\textbf{Clinical Deployment Implications:} For ICU decision support, calibrated risk probabilities (Brier $0.0883$--$0.0885$) are far more actionable than uncalibrated class-weighted scores, enabling hospitals to adjust alert thresholds according to clinical capacity and false-alarm tolerance rather than fixing a single operating point.
+\textbf{Clinical Deployment Implications:} For ICU decision support, calibrated risk probabilities (Brier $0.0883$--$0.0885$) are far more actionable than uncalibrated class-weighted scores, enabling hospitals to adjust alert thresholds according to clinical capacity and false-alarm tolerance rather than fixing a single operating point. Equally important, our cost/invasiveness tier analysis shows that 96.7\% of full-ICU mortality discrimination is achievable at the bedside with zero blood draws (Rank $\le 1$, ROC-AUC $0.8344$) and 99.98\% is reached using routine venous labs plus lactate (Rank $\le 3$, ROC-AUC $0.8629$, PR-AUC $0.5362$) without invasive arterial lines, ABGs, or ventilator telemetry---supporting early ward or emergency-department triage.
 
 \textbf{Conclusion:} By combining automated Golden Rule verification, unified leakage-free preprocessing, mathematical target-leakage auditing, nested cross-validation, formal non-parametric hypothesis testing, and transparent ablation analyses, we established a rigorous, reproducible benchmark across linear regression, SVMs, gradient boosted trees, and hybrid ensembling---ready for once-only evaluation on the sealed 20\% holdout cohort upon final approval.
 
