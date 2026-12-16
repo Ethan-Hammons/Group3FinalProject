@@ -1,0 +1,43 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Data, Exploratory Analysis, and Partitioning}{1}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Cohort and Unified Golden-Rule Partitioning}{1}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Development-Set EDA and Domain Feature Groupings}{2}{subsection.2.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Development-set EDA ($n = 2{,}880$). \textbf  {A:} Skewness before vs.\ after preprocessing ($35 \rightarrow 0$ features with $|\text  {skew}| > 1.0$). \textbf  {B:} Mortality across ICU units and test-ordering missingness (MNAR).}}{3}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:eda}{{1}{3}{Development-set EDA ($n = 2{,}880$). \textbf {A:} Skewness before vs.\ after preprocessing ($35 \rightarrow 0$ features with $|\text {skew}| > 1.0$). \textbf {B:} Mortality across ICU units and test-ordering missingness (MNAR)}{figure.caption.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Methods}{4}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Shared Leakage-Free Preprocessing Pipeline}{4}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Model Families and Implementation}{4}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Verification, Validation, Ablation, and Statistical Testing}{5}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Results}{5}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Sanity Checks and Smoke Tests}{5}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Task 1: \texttt  {SOFA} Regression and Mathematical Leakage Audit}{5}{subsection.4.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces 10-Fold Nested CV \texttt  {SOFA} Regression Results Across Three Leakage Regimes ($n_{\text  {dev}} = 2{,}775$). Best RMSE per regime is bolded.}}{6}{table.caption.2}\protected@file@percent }
+\newlabel{tab:sofa_reg}{{1}{6}{10-Fold Nested CV \texttt {SOFA} Regression Results Across Three Leakage Regimes ($n_{\text {dev}} = 2{,}775$). Best RMSE per regime is bolded}{table.caption.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \texttt  {SOFA} regression across leakage regimes. \textbf  {A--B:} Nested CV RMSE and $R^2$. \textbf  {C:} Lasso 5-fold CV paths. \textbf  {D:} Top non-definitional Lasso predictors.}}{7}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:sofa}{{2}{7}{\texttt {SOFA} regression across leakage regimes. \textbf {A--B:} Nested CV RMSE and $R^2$. \textbf {C:} Lasso 5-fold CV paths. \textbf {D:} Top non-definitional Lasso predictors}{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Task 2: Optimization, Classification Performance, and Statistical Tests}{7}{subsection.4.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces SVM 5-fold dev CV tuning landscape. \textbf  {A:} Linear SVM vs.\ $C$. \textbf  {B:} RBF SVM $(C, \gamma )$ surface peaking at $(1.0, 0.003)$.}}{8}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:svm_opt}{{3}{8}{SVM 5-fold dev CV tuning landscape. \textbf {A:} Linear SVM vs.\ $C$. \textbf {B:} RBF SVM $(C, \gamma )$ surface peaking at $(1.0, 0.003)$}{figure.caption.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces GBDT 5-fold dev CV tuning landscape. \textbf  {A:} Staged training vs.\ validation ROC-AUC across boosting rounds. \textbf  {B:} Leaf complexity vs.\ $L_2$ regularization grid.}}{9}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:gbdt_opt}{{4}{9}{GBDT 5-fold dev CV tuning landscape. \textbf {A:} Staged training vs.\ validation ROC-AUC across boosting rounds. \textbf {B:} Leaf complexity vs.\ $L_2$ regularization grid}{figure.caption.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces 10-Fold Stratified Nested CV Mortality Classification ($n_{\text  {dev}} = 2{,}880$, 13.96\% deaths). Default balanced metrics shown with inner-OOF MCC-tuned MCC/$F_1$ and Platt-calibrated Brier scores.}}{9}{table.caption.6}\protected@file@percent }
+\newlabel{tab:clf_perf}{{2}{9}{10-Fold Stratified Nested CV Mortality Classification ($n_{\text {dev}} = 2{,}880$, 13.96\% deaths). Default balanced metrics shown with inner-OOF MCC-tuned MCC/$F_1$ and Platt-calibrated Brier scores}{table.caption.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Out-of-fold 10-fold nested CV classification performance ($n_{\text  {dev}} = 2{,}880$). \textbf  {A:} ROC curves. \textbf  {B:} PR curves. \textbf  {C:} Platt calibration reliability curves. \textbf  {D:} Multi-metric fold comparison.}}{10}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:clf_perf}{{5}{10}{Out-of-fold 10-fold nested CV classification performance ($n_{\text {dev}} = 2{,}880$). \textbf {A:} ROC curves. \textbf {B:} PR curves. \textbf {C:} Platt calibration reliability curves. \textbf {D:} Multi-metric fold comparison}{figure.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Ablations, Feature Importance, and Clinical Cost Tiers}{10}{subsection.4.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Dev-set ablations and model inspection. \textbf  {A:} Impact of removing preprocessing steps. \textbf  {B:} Sensitivity collapse without class weighting. \textbf  {C:} Top held-out permutation importances.}}{11}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:ablations}{{6}{11}{Dev-set ablations and model inspection. \textbf {A:} Impact of removing preprocessing steps. \textbf {B:} Sensitivity collapse without class weighting. \textbf {C:} Top held-out permutation importances}{figure.caption.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Feature-subset mortality classification (10-fold dev CV). \textbf  {A--B:} SOFA-domain exclusion and Lasso surrogates. \textbf  {C:} Cumulative cost/invasiveness tier curves saturating at Rank $\le 3$.}}{12}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:tiers}{{7}{12}{Feature-subset mortality classification (10-fold dev CV). \textbf {A--B:} SOFA-domain exclusion and Lasso surrogates. \textbf {C:} Cumulative cost/invasiveness tier curves saturating at Rank $\le 3$}{figure.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Once-Only Sealed Holdout Test Evaluation}{12}{subsection.4.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Once-Only Sealed 20\% Holdout Test Results (95\% Bootstrap CIs) vs.\ 10-Fold Dev Nested CV. Primary models (bolded) were frozen beforehand from nested CV.}}{13}{table.caption.10}\protected@file@percent }
+\newlabel{tab:holdout}{{3}{13}{Once-Only Sealed 20\% Holdout Test Results (95\% Bootstrap CIs) vs.\ 10-Fold Dev Nested CV. Primary models (bolded) were frozen beforehand from nested CV}{table.caption.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Once-only sealed holdout evaluation ($n = 720$ mortality; $n = 689$ \texttt  {SOFA}). \textbf  {A--B:} Holdout ROC and PR curves. \textbf  {C:} Primary Ensemble confusion matrix at dev-OOF threshold $0.29$. \textbf  {D:} Primary Lasso predicted vs.\ actual holdout \texttt  {SOFA}.}}{13}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:holdout}{{8}{13}{Once-only sealed holdout evaluation ($n = 720$ mortality; $n = 689$ \texttt {SOFA}). \textbf {A--B:} Holdout ROC and PR curves. \textbf {C:} Primary Ensemble confusion matrix at dev-OOF threshold $0.29$. \textbf {D:} Primary Lasso predicted vs.\ actual holdout \texttt {SOFA}}{figure.caption.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Discussion and Conclusion}{14}{section.5}\protected@file@percent }
+\gdef \@abspage@last{14}

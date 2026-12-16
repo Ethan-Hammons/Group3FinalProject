@@ -7,7 +7,7 @@ This project predicts ICU organ-failure severity and patient survival from the f
 
 ## 2. Progress
 
-### Data Partitioning and Preprocessing
+### Data Partitioning and Preprocessing 
 After confirming unique `recordid` values and dropping the ID column, we created one **unified stratified 80/20 patient split** (seeded for reproducability) so the same 20% holdout patients stay sealed across both tasks. Because `SOFA` and `SAPS-I` are summary scores computed from the underlying vitals and labs, we exclude both from all input predictors.
 
 For **`SOFA` regression**, we exclude the 105 development patients (`3.65%`) with missing `SOFA` (`-1`) rather than imputing the target (`n = 2,775` dev, `n = 689` sealed test). For **`In-hospital_death` classification**, all `n = 2,880` dev (`n = 720` sealed test) patients are kept.
