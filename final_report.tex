@@ -1,6 +1,6 @@
 \documentclass[11pt,letterpaper]{article}
 
-\usepackage[margin=0.90in]{geometry}
+\usepackage[margin=0.72in]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -9,21 +9,34 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
-\usepackage{float}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 \usepackage{caption}
 
 \captionsetup{font=small,labelfont=bf}
-\setlength{\parskip}{0.45em}
+\setlength{\parskip}{0.32em}
 \setlength{\parindent}{0pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{1pt}
 
-\title{\textbf{Predicting ICU Organ Failure Severity and In-Hospital Mortality from Early Clinical Trajectories: Regularized Regression, Support Vector Machines, and Gradient Boosted Trees}}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.90}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.80}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\title{\vspace{-1.2em}\textbf{Predicting ICU Organ Failure Severity and In-Hospital Mortality from Early Clinical Trajectories: Regularized Regression, Support Vector Machines, and Gradient Boosted Trees}}
 \author{Group 3 \\ \small STAT/DSAI 5655: Machine Learning --- Utah State University}
 \date{December 2026}
 
 \begin{document}
 \maketitle
+\vspace{-0.8em}
 
 % ==============================================================================
 \section{Introduction}
@@ -43,7 +56,7 @@ Machine learning (ML) models trained directly on raw clinical trajectories can c
 \subsection{Cohort and Unified Golden-Rule Partitioning}
 Each of the $N = 3{,}600$ admissions summarizes the first 48 hours of ICU care across 119 raw features: demographics, ICU unit indicators (\texttt{CCU}, \texttt{CSRU}, \texttt{SICU}), mechanical ventilation summaries, urine output, vital-sign trajectory statistics (first, last, lowest, highest, median), first/last laboratory assays, and two pre-computed severity indices (\texttt{SOFA} and \texttt{SAPS-I}), plus binary \texttt{In-hospital\_death} (503 deaths).
 
-After verifying unique \texttt{recordid} keys and dropping the identifier, we created one \textbf{unified stratified 80/20 patient split} (\texttt{random\_state=42}, stratified on mortality) \emph{before} all EDA and modeling:
+After verifying unique patient identifiers and dropping the ID column, we created one \textbf{unified stratified 80/20 patient split} (\texttt{random\_state=42}, stratified on mortality) \emph{before} all EDA and modeling:
 \begin{itemize}
     \item \textbf{Classification:} $n_{\text{dev}} = 2{,}880$ development patients (13.96\% mortality) and $n_{\text{test}} = 720$ holdout test patients (14.03\%, 101 deaths). Both \texttt{SOFA} and \texttt{SAPS-I} are removed (leaving 117 raw predictors) so models learn directly from raw physiology.
     \item \textbf{Regression:} Uses the exact same 80/20 split after excluding the 3.65\% of patients with unrecorded \texttt{SOFA == -1} rather than imputing targets, giving $n_{\text{dev}} = 2{,}775$ and $n_{\text{test}} = 689$, with \texttt{SOFA} and \texttt{SAPS-I} excluded from predictors.
@@ -59,9 +72,9 @@ All EDA ran strictly on the 80\% development cohort and exposed four issues guid
     \item \textbf{Missing-Target Bias:} Patients with \texttt{SOFA == -1} have much lower mortality (5.71\% vs.\ 14.27\%), confirming that target imputation would bias low-acuity cases.
 \end{enumerate}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.84\linewidth]{figures/fig1_eda_and_preprocessing.png}
+    \includegraphics[width=0.61\linewidth]{figures/fig1_eda_and_preprocessing.png}
     \caption{Development-set EDA ($n = 2{,}880$). \textbf{A:} Skewness before vs.\ after preprocessing ($35 \rightarrow 0$ features with $|\text{skew}| > 1.0$). \textbf{B:} Mortality across ICU units and test-ordering missingness (MNAR).}
     \label{fig:eda}
 \end{figure}
@@ -69,7 +82,7 @@ All EDA ran strictly on the 80\% development cohort and exposed four issues guid
 We also constructed two domain feature groupings on the 117 raw predictors:
 \begin{itemize}
     \item \textbf{SOFA Leakage Regimes (Task 1):} Because \texttt{SOFA} is deterministically computed from six organ domains (\texttt{PaO2}/\texttt{FiO2}, \texttt{Platelets}, \texttt{Bilirubin}, \texttt{MAP}/\texttt{NIMAP}, \texttt{GCS}, \texttt{Creatinine}/\texttt{UrineOutputSum}), we test three regimes: \emph{With SOFA-Defining} (117 raw $\rightarrow$ 178 preprocessed), \emph{Without SOFA-Defining} (primary leak-free regime; drops all 26 formula columns, 91 raw $\rightarrow$ 130 preprocessed), and \emph{Strict Indirect} (also drops 23 ventilation and systolic/diastolic BP proxies, 68 raw $\rightarrow$ 84 preprocessed).
-    \item \textbf{Clinical Cost/Invasiveness Tiers (\texttt{data/feature\_cost\_invasiveness.csv}):} Ranks all 117 predictors from 1 to 4: \textbf{Rank~1} (45 raw: non-invasive bedside vitals, demographics, \texttt{GCS}, urine output), \textbf{Rank~2} (23 raw: routine venous BMP/CBC labs), \textbf{Rank~3} (18 raw: targeted venous assays, mainly \texttt{Lactate} after sparsity filtering), and \textbf{Rank~4} (31 raw: invasive arterial lines, ABGs, \texttt{FiO2}, and mechanical ventilation).
+    \item \textbf{Clinical Cost and Invasiveness Tiers:} Ranks all 117 predictors from 1 to 4 by acquisition cost and invasiveness: \textbf{Rank~1} (45 raw: non-invasive bedside vitals, demographics, \texttt{GCS}, urine output), \textbf{Rank~2} (23 raw: routine venous BMP/CBC labs), \textbf{Rank~3} (18 raw: targeted venous assays, mainly \texttt{Lactate} after sparsity filtering), and \textbf{Rank~4} (31 raw: invasive arterial lines, ABGs, \texttt{FiO2}, and mechanical ventilation).
 \end{itemize}
 
 % ==============================================================================
@@ -77,13 +90,13 @@ We also constructed two domain feature groupings on the 117 raw predictors:
 % ==============================================================================
 
 \subsection{Shared Leakage-Free Preprocessing Pipeline}
-Every model uses one shared \texttt{scikit-learn} \texttt{Pipeline} (\texttt{build\_preprocessor()}) fitted strictly inside training folds:
+Every model uses one shared \texttt{scikit-learn} preprocessing pipeline fitted strictly inside training folds:
 \begin{enumerate}
     \item \textbf{Domain Sanitization:} Converts impossible \texttt{Height} values ($<100$ or $>250$\,cm) to \texttt{NaN} using fixed physiological bounds (zero statistical leakage).
     \item \textbf{Sparse Column Drop:} Drops columns with $>50\%$ missing values inside each training fold (26 on the full set) to prevent constant-imputation noise and attenuation bias.
     \item \textbf{Imputation + Missingness Flags:} Median-imputes continuous columns (86; robust to skew), mode-imputes binary columns (5; kept unscaled $0/1$), and appends 87 unscaled \texttt{MissingIndicator} flags (178 features total) so models learn MNAR clinician-ordering patterns without discarding patients.
-    \item \textbf{$[1\%, 99\%]$ Winsorization (\texttt{QuantileClipper}):} Clips continuous values to training-fold 1st and 99th percentiles. Extreme values otherwise inflate squared errors in linear models, distort power-transform fits, dominate RBF Euclidean distances, and stretch GBDT histogram bins. Winsorization is strongly preferable to row deletion, which across 86 variables would discard the sickest ICU patients---the exact high-mortality minority class we want to predict.
-    \item \textbf{Scaling and Yeo-Johnson Transform:} Applies \texttt{StandardScaler} followed by Yeo-Johnson \texttt{PowerTransformer} (\texttt{standardize=True}). Pre-scaling ensures numerical stability across mismatched units, while Yeo-Johnson handles zero/negative values natively, removes severe right-skew (Figure~\ref{fig:eda}A), and places continuous predictors on unit variance for fair regularization and distance calculations.
+    \item \textbf{$[1\%, 99\%]$ Quantile Winsorization:} Clips continuous values to training-fold 1st and 99th percentiles. Extreme values otherwise inflate squared errors in linear models, distort power-transform fits, dominate RBF Euclidean distances, and stretch GBDT histogram bins. Winsorization is strongly preferable to row deletion, which across 86 variables would discard the sickest ICU patients---the exact high-mortality minority class we want to predict.
+    \item \textbf{Scaling and Yeo-Johnson Transform:} Applies \texttt{StandardScaler} followed by a Yeo-Johnson \texttt{PowerTransformer} (\texttt{standardize=True}). Pre-scaling ensures numerical stability across mismatched units, while Yeo-Johnson handles zero/negative values natively, removes severe right-skew (Figure~\ref{fig:eda}A), and places continuous predictors on unit variance for fair regularization and distance calculations.
 \end{enumerate}
 
 \subsection{Model Families and Implementation}
@@ -98,7 +111,7 @@ All models ran deterministically (\texttt{random\_state=42}) in Python~3.14.10 (
 \subsection{Verification, Validation, Ablation, and Statistical Testing}
 We enforced a layered validation protocol on the 80\% development set before unsealing the holdout cohort:
 \begin{itemize}
-    \item \textbf{Golden Rule Sanity Checks (\texttt{sanity\_checks.py}):} Verified zero dev/test patient overlap, finite preprocessed matrices with bit-for-bit parameter immutability under corrupted validation rows, an AST code audit confirming dev scripts never pass \texttt{X\_test}/\texttt{y\_test} to models, and a \emph{label-permutation control} shuffling $y_{\text{dev}}$ to confirm chance-level performance.
+    \item \textbf{Golden Rule Sanity Checks:} Verified zero dev/test patient overlap, finite preprocessed matrices with bit-for-bit parameter immutability under corrupted validation rows, a static AST audit confirming development code never passes holdout features or labels to any model call, and a \emph{label-permutation control} shuffling $y_{\text{dev}}$ to confirm chance-level performance.
     \item \textbf{Smoke Tests and Nested CV:} Fast 1-fold smoke tests verified convergence before identical 10-fold outer / 5-fold inner stratified nested CV (SOFA quintiles for regression; binary mortality for classification).
     \item \textbf{Ablations and Statistical Tests:} Ten-fold dev ablations tested each preprocessing component, class balancing, severity-score exclusion, native-\texttt{NaN} GBDT, SOFA-domain exclusion, and clinical cost tiers. Model comparisons used paired Wilcoxon signed-rank tests with Bonferroni correction ($\binom{4}{2}=6$ pairs), paired Cohen's $d$, Kolmogorov-Smirnov $D$, and exact McNemar's tests on OOF predictions ($n = 2{,}880$). Final holdout metrics include 1,000-resample 95\% bootstrap CIs.
 \end{itemize}
@@ -108,12 +121,12 @@ We enforced a layered validation protocol on the 80\% development set before uns
 % ==============================================================================
 
 \subsection{Sanity Checks and Smoke Tests}
-All four Golden Rule checks passed: dev/test overlap was 0, all 10 CV folds produced finite 178-column matrices with immutable fitted parameters, the AST audit found zero test-set leakage across all seven dev scripts, and label permutation collapsed to chance (RBF SVM AUC $0.489$, GBDT AUC $0.443$, Ridge \texttt{SOFA} $R^2 = -0.016$). Single-fold smoke tests confirmed clean convergence prior to tuning.
+All four Golden Rule checks passed: dev/test overlap was 0, all 10 CV folds produced finite 178-column matrices with immutable fitted parameters, the static AST audit found zero test-set leakage across the entire development workflow, and label permutation collapsed to chance (RBF SVM AUC $0.489$, GBDT AUC $0.443$, Ridge \texttt{SOFA} $R^2 = -0.016$). Single-fold smoke tests confirmed clean convergence prior to tuning.
 
 \subsection{Task 1: \texttt{SOFA} Regression and Mathematical Leakage Audit}
 Table~\ref{tab:sofa_reg} and Figure~\ref{fig:sofa} show nested-CV regression performance across all three leakage regimes. Removing the 26 direct SOFA-defining columns sharply drops Lasso $R^2$ by 11.5 points (Wilcoxon $p = 0.0020$, $d = 5.99$), and dropping ventilation/BP proxies reduces $R^2$ further to $0.512$---quantifying how strongly formula leakage inflates apparent regression accuracy. Still, over half of \texttt{SOFA} variance remains predictable purely from surrogate physiology and ordering flags. \textbf{L1 (Lasso)} achieves the lowest RMSE in every regime ($\alpha = 0.0061$ in 10/10 folds) while pruning 32\%--47\% of predictors, shifting cleanly onto clinical surrogates (\texttt{MechVentDuration}, \texttt{BUN\_last}, \texttt{CSRU}, \texttt{Glucose\_highest}, and missingness indicators; Figure~\ref{fig:sofa}D). We froze \textbf{Lasso Without SOFA-Defining Features} as our primary Task~1 model.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{10-Fold Nested CV \texttt{SOFA} Regression Results Across Three Leakage Regimes ($n_{\text{dev}} = 2{,}775$). Best RMSE per regime is bolded.}
 \label{tab:sofa_reg}
@@ -137,9 +150,9 @@ OLS / Ridge / ElasticNet & $2.832 / 2.826 / 2.826$ & $2.193 / 2.190 / 2.189$ & $
 \end{tabular}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.86\linewidth]{figures/fig2_sofa_regression_and_leakage.png}
+    \includegraphics[width=0.61\linewidth]{figures/fig2_sofa_regression_and_leakage.png}
     \caption{\texttt{SOFA} regression across leakage regimes. \textbf{A--B:} Nested CV RMSE and $R^2$. \textbf{C:} Lasso 5-fold CV paths. \textbf{D:} Top non-definitional Lasso predictors.}
     \label{fig:sofa}
 \end{figure}
@@ -147,23 +160,23 @@ OLS / Ridge / ElasticNet & $2.832 / 2.826 / 2.826$ & $2.193 / 2.190 / 2.189$ & $
 \subsection{Task 2: Optimization, Classification Performance, and Statistical Tests}
 Figures~\ref{fig:svm_opt} and~\ref{fig:gbdt_opt} confirm interior optima across all tuning grids. Linear SVM peaks at $C = 0.01$ (10/10 nested-CV folds), and RBF SVM forms a smooth ridge around $(C = 1.0, \gamma = 0.003)$ (9/10 folds). For GBDT, faster learning ($\eta = 0.10$) overfits rapidly after 60 trees, whereas slower shrinkage ($\eta = 0.03$) paired with compact trees (\texttt{max\_leaf\_nodes} $= 7$) and strong leaf regularization ($L_2 = 5.0$, 10/10 folds) achieves the best validation peak.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.84\linewidth]{figures/fig3_svm_optimization.png}
+    \includegraphics[width=0.59\linewidth]{figures/fig3_svm_optimization.png}
     \caption{SVM 5-fold dev CV tuning landscape. \textbf{A:} Linear SVM vs.\ $C$. \textbf{B:} RBF SVM $(C, \gamma)$ surface peaking at $(1.0, 0.003)$.}
     \label{fig:svm_opt}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.84\linewidth]{figures/fig4_gbdt_optimization.png}
+    \includegraphics[width=0.59\linewidth]{figures/fig4_gbdt_optimization.png}
     \caption{GBDT 5-fold dev CV tuning landscape. \textbf{A:} Staged training vs.\ validation ROC-AUC across boosting rounds. \textbf{B:} Leaf complexity vs.\ $L_2$ regularization grid.}
     \label{fig:gbdt_opt}
 \end{figure}
 
 Table~\ref{tab:clf_perf} and Figure~\ref{fig:clf_perf} compare all four mortality classifiers on identical 10-fold nested CV splits. Nonlinear RBF SVM improves steadily over Linear SVM, and GBDT further lifts ROC-AUC, PR-AUC, MCC, and Brier score. Figure~\ref{fig:clf_perf}C highlights why recalibration matters: raw class-weighted GBDT probabilities systematically overestimate risk (raw Brier $0.1198$), whereas inner-fold Platt scaling aligns reliability onto the diagonal and cuts Brier error by 26.3\% to $0.0883$. Combining RBF SVM and GBDT in a \textbf{Soft-Voting Ensemble} achieves the strongest ROC-AUC, PR-AUC, MCC, $\kappa$, and $F_1$ while cutting PR-AUC fold variance markedly ($0.077 \rightarrow 0.057$).
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{10-Fold Stratified Nested CV Mortality Classification ($n_{\text{dev}} = 2{,}880$, 13.96\% deaths). Default balanced metrics shown with inner-OOF MCC-tuned MCC/$F_1$ and Platt-calibrated Brier scores.}
 \label{tab:clf_perf}
@@ -182,9 +195,9 @@ GBDT (HistGB) & $0.8581 \pm .032$ & $0.5289 \pm .077$ & $0.433 / 0.431$ & $0.411
 }
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.86\linewidth]{figures/fig5_classification_performance.png}
+    \includegraphics[width=0.61\linewidth]{figures/fig5_classification_performance.png}
     \caption{Out-of-fold 10-fold nested CV classification performance ($n_{\text{dev}} = 2{,}880$). \textbf{A:} ROC curves. \textbf{B:} PR curves. \textbf{C:} Platt calibration reliability curves. \textbf{D:} Multi-metric fold comparison.}
     \label{fig:clf_perf}
 \end{figure}
@@ -199,26 +212,26 @@ Controlled 10-fold dev CV ablations (Figure~\ref{fig:ablations}) clarify why eac
     \item \textbf{Yeo-Johnson Trade-Off and Feature Convergence:} GBDT is invariant to monotonic Yeo-Johnson, whereas omitting Yeo-Johnson improved RBF SVM ROC-AUC ($0.8510 \rightarrow 0.8626$) by preserving extreme right-tail separation for critical labs; we retained the shared pipeline for fairness and note this trade-off honestly. Adding \texttt{SOFA}/\texttt{SAPS-I} back gave no meaningful gain. Both RBF SVM and GBDT converge on \texttt{GCS\_last}, \texttt{BUN\_last}, \texttt{Age}, \texttt{CSRU}, \texttt{Lactate\_last}, and \texttt{Glucose\_last} as top predictors (Figure~\ref{fig:ablations}C).
 \end{itemize}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.86\linewidth]{figures/fig6_ablations_and_importance.png}
+    \includegraphics[width=0.61\linewidth]{figures/fig6_ablations_and_importance.png}
     \caption{Dev-set ablations and model inspection. \textbf{A:} Impact of removing preprocessing steps. \textbf{B:} Sensitivity collapse without class weighting. \textbf{C:} Top held-out permutation importances.}
     \label{fig:ablations}
 \end{figure}
 
 Figure~\ref{fig:tiers} tests SOFA-domain exclusion and cumulative acquisition tiers. Excluding SOFA-defining predictors reduces Ensemble ROC-AUC from $0.8631$ to $0.8294$ ($p = 0.0020$, driven by losing \texttt{GCS\_last}), while in-fold Lasso SOFA surrogates match the full non-definitional set using one-third fewer features. Across cost/invasiveness tiers (Panel~C), \textbf{non-invasive bedside features alone (Rank $\le 1$)} reach $0.8344$ ROC-AUC, routine venous labs (\textbf{Rank $\le 2$}) yield the largest jump ($+0.0253$, $p = 0.0020$), and venous \texttt{Lactate} (\textbf{Rank $\le 3$}, 126 preprocessed features) saturates performance ($0.8629$ ROC-AUC, $0.5362$ PR-AUC)---invasive \textbf{Rank~4} arterial/ABG/ventilator features add zero practical gain ($+0.0002$, $p = 0.43$).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.86\linewidth]{figures/fig7_feature_tiers_and_sofa_exclusion.png}
+    \includegraphics[width=0.61\linewidth]{figures/fig7_feature_tiers_and_sofa_exclusion.png}
     \caption{Feature-subset mortality classification (10-fold dev CV). \textbf{A--B:} SOFA-domain exclusion and Lasso surrogates. \textbf{C:} Cumulative cost/invasiveness tier curves saturating at Rank $\le 3$.}
     \label{fig:tiers}
 \end{figure}
 
 \subsection{Once-Only Sealed Holdout Test Evaluation}
-With primary selections frozen from nested CV, \texttt{final\_evaluation.py} refitted each pipeline strictly on $X_{\text{dev}}$ (including inner 5-fold tuning, Platt calibration, and dev-OOF MCC threshold selection) and evaluated \textbf{once} on the sealed 20\% holdout cohort ($n = 689$ regression; $n = 720$ classification, 101 deaths) with 1,000-resample 95\% bootstrap CIs (Table~\ref{tab:holdout}, Figure~\ref{fig:holdout}).
+With primary selections frozen from nested CV, each finalized pipeline was refitted strictly on $X_{\text{dev}}$ (including inner 5-fold tuning, Platt calibration, and dev-OOF MCC threshold selection) and evaluated \textbf{once} on the sealed 20\% holdout cohort ($n = 689$ regression; $n = 720$ classification, 101 deaths) with 1,000-resample 95\% bootstrap CIs (Table~\ref{tab:holdout}, Figure~\ref{fig:holdout}).
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Once-Only Sealed 20\% Holdout Test Results (95\% Bootstrap CIs) vs.\ 10-Fold Dev Nested CV. Primary models (bolded) were frozen beforehand from nested CV.}
 \label{tab:holdout}
@@ -247,9 +260,9 @@ Ensemble (Rank $\le 3$, 126 feats) & $0.8500\ (.813\text{--}.884)$ & $0.4427\ (.
 }
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.86\linewidth]{figures/fig8_final_test_evaluation.png}
+    \includegraphics[width=0.61\linewidth]{figures/fig8_final_test_evaluation.png}
     \caption{Once-only sealed holdout evaluation ($n = 720$ mortality; $n = 689$ \texttt{SOFA}). \textbf{A--B:} Holdout ROC and PR curves. \textbf{C:} Primary Ensemble confusion matrix at dev-OOF threshold $0.29$. \textbf{D:} Primary Lasso predicted vs.\ actual holdout \texttt{SOFA}.}
     \label{fig:holdout}
 \end{figure}
@@ -263,6 +276,6 @@ Four practical conclusions emerge from this study. First, auditing mathematical 
 
 Several limitations warrant caution. All records come from one historical cohort (PhysioNet 2012 / MIMIC-II), so external validation on modern hospital EHRs is essential; notably, \texttt{MissingIndicator} weights reflect local clinician ordering norms that may shift across institutions. Dropping 3.65\% of rows with \texttt{SOFA == -1} bounds Task~1 to patients with recorded organ-failure scores, and summarizing 48-hour time series into static statistics discards temporal dynamics that sequence models could capture. Finally, our ablation uncovered a genuine pipeline trade-off: Yeo-Johnson removed skew for linear models and left GBDT unchanged, yet omitting it boosted RBF SVM CV ROC-AUC by $+0.0116$ by preserving right-tail risk separation.
 
-All preprocessing, sanity checks, nested CV, ablations, cost-tier analyses, figures, and the once-only holdout script (\texttt{final\_evaluation.py}) execute deterministically (\texttt{random\_state=42}) with results archived in \texttt{results/}, providing a transparent, reproducible benchmark for early ICU risk modeling.
+All preprocessing, leakage sanity checks, nested cross-validation, ablations, cost-tier analyses, and once-only holdout evaluations were executed deterministically (\texttt{random\_state=42}) using fixed pipeline configurations, providing a transparent, reproducible benchmark for early ICU risk modeling.
 
 \end{document}
