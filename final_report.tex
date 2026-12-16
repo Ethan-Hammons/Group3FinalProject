@@ -108,12 +108,12 @@ All models ran deterministically (\texttt{random\_state=42}) in Python~3.14.10 (
     \item \textbf{Calibration, Thresholding, and Soft-Voting Ensemble:} Because SVMs output uncalibrated margins and class-weighted GBDTs shift probabilities toward a 50/50 prior, we apply 5-fold Platt sigmoid calibration (\texttt{CalibratedClassifierCV(method="sigmoid", cv=5)}) strictly inside training data and select MCC-maximizing decision thresholds strictly from training out-of-fold calibrated probabilities. Our \textbf{Soft-Voting Ensemble} averages calibrated RBF SVM and GBDT probabilities ($p_{\text{ens}} = 0.5\,p_{\text{RBF}} + 0.5\,p_{\text{GBDT}}$) to blend global kernel smoothness with tree interactions.
 \end{itemize}
 
-\subsection{Verification, Validation, Ablation, and Statistical Testing}
+\subsection{Verification, Validation, and Ablation Protocol}
 We enforced a layered validation protocol on the 80\% development set before unsealing the holdout cohort:
 \begin{itemize}
     \item \textbf{Golden Rule Sanity Checks:} Verified zero dev/test patient overlap, finite preprocessed matrices with bit-for-bit parameter immutability under corrupted validation rows, a static AST audit confirming development code never passes holdout features or labels to any model call, and a \emph{label-permutation control} shuffling $y_{\text{dev}}$ to confirm chance-level performance.
     \item \textbf{Smoke Tests and Nested CV:} Fast 1-fold smoke tests verified convergence before identical 10-fold outer / 5-fold inner stratified nested CV (SOFA quintiles for regression; binary mortality for classification).
-    \item \textbf{Ablations and Statistical Tests:} Ten-fold dev ablations tested each preprocessing component, class balancing, severity-score exclusion, native-\texttt{NaN} GBDT, SOFA-domain exclusion, and clinical cost tiers. Model comparisons used paired Wilcoxon signed-rank tests with Bonferroni correction ($\binom{4}{2}=6$ pairs), paired Cohen's $d$, Kolmogorov-Smirnov $D$, and exact McNemar's tests on OOF predictions ($n = 2{,}880$). Final holdout metrics include 1,000-resample 95\% bootstrap CIs.
+    \item \textbf{Ablations and Uncertainty Quantification:} Ten-fold dev ablations tested each preprocessing component, class balancing, severity-score exclusion, native-\texttt{NaN} GBDT, SOFA-domain exclusion, and clinical cost tiers. Final holdout metrics include 1,000-resample 95\% bootstrap CIs.
 \end{itemize}
 
 % ==============================================================================
@@ -124,7 +124,7 @@ We enforced a layered validation protocol on the 80\% development set before uns
 All four Golden Rule checks passed: dev/test overlap was 0, all 10 CV folds produced finite 178-column matrices with immutable fitted parameters, the static AST audit found zero test-set leakage across the entire development workflow, and label permutation collapsed to chance (RBF SVM AUC $0.489$, GBDT AUC $0.443$, Ridge \texttt{SOFA} $R^2 = -0.016$). Single-fold smoke tests confirmed clean convergence prior to tuning.
 
 \subsection{Task 1: \texttt{SOFA} Regression and Mathematical Leakage Audit}
-Table~\ref{tab:sofa_reg} and Figure~\ref{fig:sofa} show nested-CV regression performance across all three leakage regimes. Removing the 26 direct SOFA-defining columns sharply drops Lasso $R^2$ by 11.5 points (Wilcoxon $p = 0.0020$, $d = 5.99$), and dropping ventilation/BP proxies reduces $R^2$ further to $0.512$---quantifying how strongly formula leakage inflates apparent regression accuracy. Still, over half of \texttt{SOFA} variance remains predictable purely from surrogate physiology and ordering flags. \textbf{L1 (Lasso)} achieves the lowest RMSE in every regime ($\alpha = 0.0061$ in 10/10 folds) while pruning 32\%--47\% of predictors, shifting cleanly onto clinical surrogates (\texttt{MechVentDuration}, \texttt{BUN\_last}, \texttt{CSRU}, \texttt{Glucose\_highest}, and missingness indicators; Figure~\ref{fig:sofa}D). We froze \textbf{Lasso Without SOFA-Defining Features} as our primary Task~1 model.
+Table~\ref{tab:sofa_reg} and Figure~\ref{fig:sofa} show nested-CV regression performance across all three leakage regimes. Removing the 26 direct SOFA-defining columns sharply drops Lasso $R^2$ by 11.5 points, and dropping ventilation/BP proxies reduces $R^2$ further to $0.512$---quantifying how strongly formula leakage inflates apparent regression accuracy. Still, over half of \texttt{SOFA} variance remains predictable purely from surrogate physiology and ordering flags. \textbf{L1 (Lasso)} achieves the lowest RMSE in every regime ($\alpha = 0.0061$ in 10/10 folds) while pruning 32\%--47\% of predictors, shifting cleanly onto clinical surrogates (\texttt{MechVentDuration}, \texttt{BUN\_last}, \texttt{CSRU}, \texttt{Glucose\_highest}, and missingness indicators; Figure~\ref{fig:sofa}D). We froze \textbf{Lasso Without SOFA-Defining Features} as our primary Task~1 model.
 
 \begin{table}[htbp]
 \centering
@@ -157,7 +157,7 @@ OLS / Ridge / ElasticNet & $2.832 / 2.826 / 2.826$ & $2.193 / 2.190 / 2.189$ & $
     \label{fig:sofa}
 \end{figure}
 
-\subsection{Task 2: Optimization, Classification Performance, and Statistical Tests}
+\subsection{Task 2: Optimization and Classification Performance}
 Figures~\ref{fig:svm_opt} and~\ref{fig:gbdt_opt} confirm interior optima across all tuning grids. Linear SVM peaks at $C = 0.01$ (10/10 nested-CV folds), and RBF SVM forms a smooth ridge around $(C = 1.0, \gamma = 0.003)$ (9/10 folds). For GBDT, faster learning ($\eta = 0.10$) overfits rapidly after 60 trees, whereas slower shrinkage ($\eta = 0.03$) paired with compact trees (\texttt{max\_leaf\_nodes} $= 7$) and strong leaf regularization ($L_2 = 5.0$, 10/10 folds) achieves the best validation peak.
 
 \begin{figure}[htbp]
@@ -202,7 +202,7 @@ GBDT (HistGB) & $0.8581 \pm .032$ & $0.5289 \pm .077$ & $0.433 / 0.431$ & $0.411
     \label{fig:clf_perf}
 \end{figure}
 
-Non-parametric tests confirm these gains: across outer folds, the Ensemble significantly beats both Linear SVM (Wilcoxon $p_{\text{bonf}} = 0.0117$ ROC-AUC, $d = -2.07$, KS $D = 0.50$; $p_{\text{bonf}} = 0.0234$ PR-AUC) and RBF SVM ($p_{\text{bonf}} = 0.0117$ on both metrics), while exact McNemar's tests ($n = 2{,}880$) confirm significant patient-level improvements for GBDT and the Ensemble over both SVMs ($p_{\text{bonf}} < 0.001$). The Ensemble's gain over standalone GBDT is modest ($p = 0.22$) but lowers fold variance; we therefore froze the \textbf{Calibrated Soft-Voting Ensemble} as our primary Task~2 model.
+Because the \textbf{Calibrated Soft-Voting Ensemble} delivered the strongest nested-CV discrimination, highest MCC and $F_1$, and lowest fold-to-fold PR-AUC variance across all four models, we froze it as our primary Task~2 model prior to holdout evaluation.
 
 \subsection{Ablations, Feature Importance, and Clinical Cost Tiers}
 Controlled 10-fold dev CV ablations (Figure~\ref{fig:ablations}) clarify why each pipeline step matters:
@@ -219,7 +219,7 @@ Controlled 10-fold dev CV ablations (Figure~\ref{fig:ablations}) clarify why eac
     \label{fig:ablations}
 \end{figure}
 
-Figure~\ref{fig:tiers} tests SOFA-domain exclusion and cumulative acquisition tiers. Excluding SOFA-defining predictors reduces Ensemble ROC-AUC from $0.8631$ to $0.8294$ ($p = 0.0020$, driven by losing \texttt{GCS\_last}), while in-fold Lasso SOFA surrogates match the full non-definitional set using one-third fewer features. Across cost/invasiveness tiers (Panel~C), \textbf{non-invasive bedside features alone (Rank $\le 1$)} reach $0.8344$ ROC-AUC, routine venous labs (\textbf{Rank $\le 2$}) yield the largest jump ($+0.0253$, $p = 0.0020$), and venous \texttt{Lactate} (\textbf{Rank $\le 3$}, 126 preprocessed features) saturates performance ($0.8629$ ROC-AUC, $0.5362$ PR-AUC)---invasive \textbf{Rank~4} arterial/ABG/ventilator features add zero practical gain ($+0.0002$, $p = 0.43$).
+Figure~\ref{fig:tiers} tests SOFA-domain exclusion and cumulative acquisition tiers. Excluding SOFA-defining predictors reduces Ensemble ROC-AUC from $0.8631$ to $0.8294$ (driven by losing \texttt{GCS\_last}), while in-fold Lasso SOFA surrogates match the full non-definitional set using one-third fewer features. Across cost/invasiveness tiers (Panel~C), \textbf{non-invasive bedside features alone (Rank $\le 1$)} reach $0.8344$ ROC-AUC, routine venous labs (\textbf{Rank $\le 2$}) yield the largest jump ($+0.0253$), and venous \texttt{Lactate} (\textbf{Rank $\le 3$}, 126 preprocessed features) saturates performance ($0.8629$ ROC-AUC, $0.5362$ PR-AUC)---invasive \textbf{Rank~4} arterial/ABG/ventilator features add virtually zero gain ($+0.0002$).
 
 \begin{figure}[htbp]
     \centering
